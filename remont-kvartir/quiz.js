@@ -154,6 +154,13 @@
     if(event.target.closest('[data-return-city]')){state.step=0;state.history=[];state.answers.city='krasnodar';form.hidden=false;result.hidden=true;render();}
     if(event.target.closest('[data-close-result]'))dialog.close();
   });
+  for (const control of ['header','footer']) {
+    const link=document.querySelector(`a.${control}-phone[href^="tel:"]`);
+    link?.addEventListener('click',event=>{
+      if(!event.isTrusted||event.defaultPrevented)return;
+      track('phone_call',{control});
+    });
+  }
   document.querySelectorAll('[data-open-quiz]').forEach(button=>button.addEventListener('click',event=>{
     if(event.isTrusted===false)return;trigger=button;
     if(!state.submitted){form.hidden=false;result.hidden=true;render();}
