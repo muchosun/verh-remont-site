@@ -5,7 +5,6 @@
   const error=document.querySelector('#form-error'),result=document.querySelector('#quiz-result'),next=document.querySelector('.next'),back=document.querySelector('.back');
   const progress=document.querySelector('#progress-bar'),progressLabel=document.querySelector('#progress-label');
   const steps=[
-    {id:'city',title:'Ремонт нужен в Краснодаре?',options:[['krasnodar','Да, в Краснодаре'],['other','Нет, в другом регионе']]},
     {id:'property',title:'Где нужно сделать ремонт?',options:[['new','Новостройка'],['resale','Вторичное жилье'],['house','Частный дом'],['other','Другое']]},
     {id:'dimensions',title:'Какая примерно площадь?'},
     {id:'repair',title:'Какой ремонт планируете делать?',cards:true,options:[
@@ -20,7 +19,7 @@
   let trigger,autoTimer,phoneView=false;
   const channelOptions=[['max','MAX'],['telegram','Telegram'],['phone','Звонок']];
   const speedNotes={max:'Наш сотрудник уже держит палец над кнопкой — напишем в MAX в течение 2–3 минут.',telegram:'Наш сотрудник уже держит палец над кнопкой — напишем в Telegram в течение 2–3 минут.',phone:'Наш сотрудник уже держит палец над кнопкой — позвоним в течение 2–3 минут.'};
-  const nightNotes={max:'Сейчас наши сотрудники отдыхают — напишем в MAX утром, с 9:00.',telegram:'Сейчас наши сотрудники отдыхают — напишем в Telegram утром, с 9:00.',phone:'Сейчас наши сотрудники отдыхают — позвоним утром, с 9:00.'};
+  const nightNotes={max:'Заявка сразу попадёт к специалисту — напишем в MAX с 9:00.',telegram:'Заявка сразу попадёт к специалисту — напишем в Telegram с 9:00.',phone:'Заявка сразу попадёт к специалисту — позвоним с 9:00.'};
   const isWorkingTime=(date=new Date())=>{const hour=(date.getUTCHours()+3)%24;return hour>=9&&hour<21;};
   const purposeNote='Номер нужен, чтобы уточнить детали и посчитать ремонт именно под вашу квартиру.';
   const trustBadges=['Без рассылок','Не передаём в базы','Только по вашей заявке'];
@@ -75,18 +74,9 @@
     track('main_interaction',{action:'step_view',control:step.id,step:state.step+1});
     panel.querySelector('h2').focus({preventScroll:true});dialog.scrollTop=0;
   }
-  function rejected(){
-    const percentage=9;
-    progress.style.width=percentage+'%';progressLabel.textContent=percentage+'%';
-    track('main_interaction',{action:'region_rejected',step:state.step+1});form.hidden=true;result.hidden=false;result.classList.add('terminal');
-    dialog.setAttribute('aria-labelledby','result-title');
-    result.innerHTML='<h2 id="result-title" tabindex="-1">Извините, но мы не сможем вам помочь. Наша компания занимается ремонтом под ключ только в г.Краснодар</h2><p>Заполнение анкеты далее не требуется</p><button type="button" class="primary" data-return-city>Вернуться к выбору города</button>';
-    result.querySelector('h2').focus();
-  }
   async function advance(){
     if(state.sending||state.submitted)return;clearAuto();remember();
     const step=steps[state.step],answer=state.answers[step.id];
-    if(step.id==='city'&&answer==='other'){rejected();return;}
     if(step.options&&(!answer||Array.isArray(answer)&&!answer.length)){fail('Выберите хотя бы один вариант.');return;}
     if(step.id==='dimensions'&&!parseDimensions(state.answers.area,state.answers.ceiling)){fail('Укажите площадь числом от 1 до 1 000.',form.elements.area);return;}
     if(step.id==='contact'){await submit();return;}
@@ -151,7 +141,6 @@
   back.addEventListener('click',event=>{if(event.isTrusted===false||state.sending||!state.history.length)return;remember();state.step=state.history.pop();render();});
   result.addEventListener('click',event=>{
     if(event.isTrusted===false)return;
-    if(event.target.closest('[data-return-city]')){state.step=0;state.history=[];state.answers.city='krasnodar';form.hidden=false;result.hidden=true;render();}
     if(event.target.closest('[data-close-result]'))dialog.close();
   });
   for (const control of ['header','footer']) {
@@ -163,8 +152,11 @@
   }
   document.querySelectorAll('[data-open-quiz]').forEach(button=>button.addEventListener('click',event=>{
     if(event.isTrusted===false)return;trigger=button;
+    const property=steps[0].options.some(([value])=>value===button.dataset.property)?button.dataset.property:'';
+    if(property&&!state.submitted&&!state.sending)state.answers.property=property;
     if(!state.submitted){form.hidden=false;result.hidden=true;render();}
     dialog.showModal();track('quiz_open',{step:state.step+1});panel.querySelector('h2')?.focus({preventScroll:true});
+    if(property&&!state.submitted&&state.step===0)void advance();
   }));
   document.querySelector('.close').addEventListener('click',event=>{if(event.isTrusted!==false)dialog.close();});
   dialog.addEventListener('close',()=>{clearAuto();if(!state.submitted)track('main_quiz_close',{step:state.step+1});trigger?.focus({preventScroll:true});});

@@ -7,7 +7,7 @@
   <title>Ремонт квартир под ключ в Краснодаре — расчёт стоимости | ВЕРХ</title>
   <link rel="canonical" href="https://verhremont.ru/remont-kvartir/" />
   <link rel="preload" href="../assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261119-contact-step" />
+  <link rel="stylesheet" href="style.css?v=20261202-hero-choices" />
   <script>window.VERH_LEAD_ENDPOINT="https://functions.yandexcloud.net/d4e8j84veok7kjc043kk";</script>
   <script src="../assets/js/smartcaptcha.js?v=20261113-accounting"></script>
   <script defer src="../assets/vendor/inputmask-5.0.9.min.js"></script>
@@ -19,7 +19,7 @@
       ym(110859289,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true,url:location.href,referrer:document.referrer});
     }
   </script>
-  <script defer src="quiz.js?v=20261127-phone-intent"></script>
+  <script defer src="quiz.js?v=20261202-hero-choices"></script>
     <!-- Pixel Victory -->
     <script type="text/javascript">
     (function (d, w) {
@@ -48,7 +48,13 @@
         <p class="hero-offer">Приёмка и дизайн-проект <strong>в подарок</strong></p>
         <p class="hero-support">Ответьте на вопросы о квартире — подготовим предварительную смету работ и материалов.</p>
         <div class="hero-action">
-          <button class="primary hero-button" type="button" data-open-quiz><img src="icons/calculator.svg" alt="" />Рассчитать стоимость ремонта</button>
+          <p class="hero-question" id="hero-question"><img src="icons/calculator.svg" alt="" />Рассчитать стоимость: где нужен ремонт?</p>
+          <div class="hero-choices" role="group" aria-labelledby="hero-question">
+            <button class="primary hero-choice" type="button" data-open-quiz data-property="new">Новостройка</button>
+            <button class="primary hero-choice" type="button" data-open-quiz data-property="resale">Вторичное жилье</button>
+            <button class="primary hero-choice" type="button" data-open-quiz data-property="house">Частный дом</button>
+            <button class="primary hero-choice" type="button" data-open-quiz data-property="other">Другое</button>
+          </div>
           <p class="duration"><img src="icons/clock-3.svg" alt="" />Телефон попросим только в конце</p>
           <p class="gift-terms">При договоре на ремонт. Дизайн-проект — рабочие чертежи, без 3D. Состав подарков и условия согласуем заранее.</p>
         </div>

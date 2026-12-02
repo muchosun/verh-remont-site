@@ -50,14 +50,14 @@ test('contact step gets a compact layout class that other steps drop',()=>{
  assert.match(js,/panel\.classList\.toggle\('is-contact',step\.id==='contact'\);/);
  assert(js.indexOf("panel.classList.toggle('is-contact'")<js.indexOf('panel.innerHTML=`<h2 id="question-title"'));
 });
-test('speed promise follows Moscow working hours 9:00-21:00 every day; outside them the step promises the morning',()=>{
+test('speed promise follows Moscow working hours 9:00-21:00 every day; outside them the step names 9:00 without saying staff are away',()=>{
  const start=js.indexOf('const channelOptions='),end=js.indexOf('const esc=');const c={state:{answers:{channels:['max']}}};
  vm.runInNewContext(js.slice(start,end)+'this.isWorkingTime=isWorkingTime;this.speedNote=speedNote;this.nightNotes=nightNotes;this.speedNotes=speedNotes;',c);
  const at=iso=>new Date(iso);
  for(const iso of ['2026-11-19T06:00:00Z','2026-11-19T12:30:00Z','2026-11-19T17:59:59Z','2026-11-21T06:00:00Z','2026-11-22T17:00:00Z'])assert.equal(c.isWorkingTime(at(iso)),true,iso);
  for(const iso of ['2026-11-19T05:59:59Z','2026-11-19T18:00:00Z','2026-11-19T21:14:00Z','2026-11-20T03:06:00Z','2026-11-21T20:59:00Z'])assert.equal(c.isWorkingTime(at(iso)),false,iso);
  assert.equal(c.speedNote(at('2026-11-19T12:30:00Z')),c.speedNotes.max);assert.equal(c.speedNote(at('2026-11-19T21:14:00Z')),c.nightNotes.max);
- c.state.answers.channels=['phone'];assert.equal(c.speedNote(at('2026-11-20T03:06:00Z')),'Сейчас наши сотрудники отдыхают — позвоним утром, с 9:00.');assert.equal(c.speedNote(at('2026-11-20T06:00:00Z')),c.speedNotes.phone);
- c.state.answers.channels=['telegram'];assert.equal(c.speedNote(at('2026-11-19T18:00:00Z')),'Сейчас наши сотрудники отдыхают — напишем в Telegram утром, с 9:00.');
- assert.deepEqual(Object.keys(c.nightNotes).sort(),['max','phone','telegram']);for(const text of Object.values(c.nightNotes))assert.doesNotMatch(text,/минут/);
+ c.state.answers.channels=['phone'];assert.equal(c.speedNote(at('2026-11-20T03:06:00Z')),'Заявка сразу попадёт к специалисту — позвоним с 9:00.');assert.equal(c.speedNote(at('2026-11-20T06:00:00Z')),c.speedNotes.phone);
+ c.state.answers.channels=['telegram'];assert.equal(c.speedNote(at('2026-11-19T18:00:00Z')),'Заявка сразу попадёт к специалисту — напишем в Telegram с 9:00.');
+ assert.deepEqual(Object.keys(c.nightNotes).sort(),['max','phone','telegram']);for(const text of Object.values(c.nightNotes)){assert.doesNotMatch(text,/минут|отдыхают/);assert.match(text,/9:00/);}
 });
