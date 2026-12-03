@@ -3,7 +3,7 @@
   const preview = window.VERH_PREVIEW || location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
   const pending = new Map();
   let current;
-  function capture(endpoint, {phone, source, consent, website = ""}) {
+  function capture(endpoint, {phone, source, consent, website = "", referenceBrief, name}) {
     if (preview) return Promise.resolve({status:"preview"});
     const key = String(phone).replace(/\D/g, "");
     for (const [phoneKey, entry] of pending) if (entry.expires <= Date.now()) pending.delete(phoneKey);
@@ -13,7 +13,7 @@
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
         const response = await fetch(endpoint, {method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({kind:"repair_draft",phone,source,consent,website,intakeMode:"smartcaptcha-monitor-v1"}),
+          body:JSON.stringify({kind:"repair_draft",phone,source,consent,website,intakeMode:"smartcaptcha-monitor-v1",...(referenceBrief ? {referenceBrief,name:String(name || "")} : {})}),
           signal:controller.signal,keepalive:true});
         if (!response.ok) throw Error("Draft delivery unavailable");
         const saved = await response.json();

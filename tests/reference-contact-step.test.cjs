@@ -39,7 +39,7 @@ test('choosing a channel updates state and the note, is tracked without private 
 });
 test('benefit prompt and submit payload stay unchanged',()=>{
  assert.match(js,/phonePrompt:'За этим номером мы закрепим расчет сметы в трех вариантах с выгодой до 250 000 рублей и подарки'/);
- assert.match(js,/title:'Куда отправить расчёт\?'/);assert.match(js,/channels:state\.answers\.channels\},source:/);assert.match(js,/kind:'repair_reference'/);
+ assert.match(js,/title:'Куда отправить расчёт\?'/);assert.match(js,/channels:state\.answers\.channels\};\}/);assert.match(js,/referenceBrief:referenceBrief\(size\),source:/);assert.match(js,/kind:'repair_reference'/);
  for(const goal of ['main_quiz_contact','repair_phone_view','repair_phone_input_start','repair_phone_valid','quiz_submit_attempt','quiz_lead_failure'])assert(js.includes("'"+goal+"'"),goal);
 });
 test('styles cover the channel buttons, their checked and focus states and the notes',()=>{
