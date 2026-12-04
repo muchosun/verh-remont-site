@@ -910,6 +910,14 @@ function showCallbackPrompt(requested = false) {
   if (requested) callbackPhone?.focus();
 }
 
+// The automatic prompt sits on top of the first-screen quiz card, so wait until it is scrolled away.
+function heroQuizInView() {
+  const card = document.querySelector("#calc");
+  if (!card) return false;
+  const rect = card.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight && rect.height > 0;
+}
+
 function scheduleCallbackPrompt(delay = callbackPromptDelay) {
   if (!callbackPrompt || callbackSuppressed || hasDismissedCallback()) return;
   if (callbackTimerId) window.clearTimeout(callbackTimerId);
@@ -917,6 +925,10 @@ function scheduleCallbackPrompt(delay = callbackPromptDelay) {
     callbackTimerId = null;
     if (document.visibilityState !== "visible" || quizModal.classList.contains("is-open")) {
       scheduleCallbackPrompt(15000);
+      return;
+    }
+    if (heroQuizInView()) {
+      scheduleCallbackPrompt(5000);
       return;
     }
     showCallbackPrompt();

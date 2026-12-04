@@ -100,3 +100,10 @@ test('every local image on the page exists', () => {
   const srcs = [...html.matchAll(/(?:src|srcset|data-src|poster)="((?:assets|v14)\/[^"?]+)/g)].map(m => m[1]).concat([...html.matchAll(/data-review-photos="([^"]+)"/g)].flatMap(m => m[1].split(' ')));
   for (const src of new Set(srcs)) assert.ok(fs.existsSync(path.join(root, src)), src);
 });
+
+test('automatic callback prompt waits while the first-screen quiz card is on screen', () => {
+  const schedule = script.slice(script.indexOf('function heroQuizInView()'), script.indexOf('function selectedCallbackChannel()'));
+  assert.match(schedule, /document\.querySelector\("#calc"\)/);
+  assert.ok(schedule.indexOf('if (heroQuizInView())') < schedule.indexOf('showCallbackPrompt();'), 'checked before showing');
+  assert.match(schedule, /if \(heroQuizInView\(\)\) \{\s*scheduleCallbackPrompt\(\d+\);\s*return;/);
+});
