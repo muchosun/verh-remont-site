@@ -238,6 +238,15 @@ const tariffs = {
 
 const SECONDARY_PRELIMINARY_SURCHARGE = 100000;
 const leadEndpoint = typeof window.VERH_LEAD_ENDPOINT === "string" ? window.VERH_LEAD_ENDPOINT.trim() : "";
+const callbackPromptDelay = ["127.0.0.1", "localhost"].includes(window.location.hostname)
+  && new URLSearchParams(window.location.search).has("callback-test")
+  ? 800
+  : 24000;
+const callbackChannels = {
+  max: { button: "Напишите мне", done: "Готово. Напишем в MAX на этот номер." },
+  telegram: { button: "Напишите мне", done: "Готово. Напишем в Telegram на этот номер." },
+  phone: { button: "Перезвоните мне", done: "Готово. Перезвоним по этому номеру." },
+};
 
 const stepLabels = [
   "Квартира",
@@ -298,6 +307,7 @@ let lastQuizTrigger = null;
 let timerId = null;
 let quizMediaPreloaded = false;
 let callbackSuppressed = false;
+let callbackTimerId = null;
 
 function initTariffGalleries() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -890,18 +900,44 @@ function hideCallbackPrompt(remember = false) {
   if (remember) rememberCallbackDismissal();
 }
 
-function showCallbackPrompt() {
+function showCallbackPrompt(requested = false) {
   if (!callbackPrompt) return;
+  if (!requested && (callbackSuppressed || hasDismissedCallback())) return;
   callbackPrompt.classList.add("is-visible");
   callbackPrompt.setAttribute("aria-hidden", "false");
   trackMetricGoal("callback_prompt_shown");
-  callbackPhone?.focus();
+  // Only an explicit request moves focus; an automatic prompt must not open the phone keyboard.
+  if (requested) callbackPhone?.focus();
+}
+
+function scheduleCallbackPrompt(delay = callbackPromptDelay) {
+  if (!callbackPrompt || callbackSuppressed || hasDismissedCallback()) return;
+  if (callbackTimerId) window.clearTimeout(callbackTimerId);
+  callbackTimerId = window.setTimeout(() => {
+    callbackTimerId = null;
+    if (document.visibilityState !== "visible" || quizModal.classList.contains("is-open")) {
+      scheduleCallbackPrompt(15000);
+      return;
+    }
+    showCallbackPrompt();
+  }, delay);
+}
+
+function selectedCallbackChannel() {
+  const value = callbackForm?.querySelector("input[name='contact_channel']:checked")?.value;
+  return Object.hasOwn(callbackChannels, value) ? value : "max";
 }
 
 document.querySelectorAll("[data-callback-open]").forEach(button => button.addEventListener("click", event => {
   if (event.isTrusted === false) return;
-  showCallbackPrompt();
+  showCallbackPrompt(true);
 }));
+
+callbackForm?.addEventListener("change", event => {
+  if (event.target?.name !== "contact_channel") return;
+  const submitButton = callbackForm.querySelector("button[type='submit']");
+  if (submitButton && !submitButton.disabled) submitButton.textContent = callbackChannels[selectedCallbackChannel()].button;
+});
 
 quizOpenButtons.forEach((button) => {
   button.addEventListener("pointerenter", prepareQuizMedia, { once: true });
@@ -1045,7 +1081,7 @@ callbackForm?.addEventListener("submit", async (event) => {
   callbackPhone.setCustomValidity("");
   const normalizedPhone = normalizeLeadPhone(callbackPhone.value);
   if (!normalizedPhone) {
-    callbackPhone.setCustomValidity("Укажи номер, чтобы мы могли перезвонить.");
+    callbackPhone.setCustomValidity("Укажи номер, чтобы мы могли связаться.");
     callbackPhone.reportValidity();
     return;
   }
@@ -1056,16 +1092,18 @@ callbackForm?.addEventListener("submit", async (event) => {
   submitButton.textContent = "Отправляю…";
   callbackStatus.textContent = "";
   trackMetricGoal("callback_submit_attempt");
+  const contactChannel = selectedCallbackChannel();
 
   try {
     const delivery = await sendLeadToMax({
       kind: "callback",
       phone: normalizedPhone,
+      contactChannel,
       source: window.VerhLead.source().href,
       submittedAt: new Date().toISOString(),
     });
     callbackForm.hidden = true;
-    callbackStatus.textContent = "Готово. Перезвоним по этому номеру.";
+    callbackStatus.textContent = callbackChannels[contactChannel].done;
     callbackStatus.classList.add("is-success");
     callbackSuppressed = true;
     rememberCallbackDismissal();
@@ -1078,7 +1116,7 @@ callbackForm?.addEventListener("submit", async (event) => {
     callbackStatus.textContent = "Не получилось отправить номер. Попробуй ещё раз или позвони нам с сайта.";
     callbackStatus.classList.remove("is-success");
     submitButton.disabled = false;
-    submitButton.textContent = "Перезвони мне";
+    submitButton.textContent = callbackChannels[contactChannel].button;
   }
 });
 
@@ -1176,6 +1214,7 @@ initYandexReviews();
 setStep(0);
 updateStickyCta();
 preloadQuizMediaWhenIdle();
+scheduleCallbackPrompt();
 function markLoadFormReady() {
   if (typeof window.VerhLead?.send === "function") {
     try { window.VerhLoad?.mark("form_ready"); } catch {}

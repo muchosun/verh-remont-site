@@ -427,3 +427,50 @@ html[data-theme="light"] .lead-form .form-consent a {
     justify-content: start;
   }
 }
+
+/* Callback prompt: messenger choice (MAX / Telegram / call) */
+.callback-prompt__channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.callback-prompt__channels label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.callback-prompt__form .callback-prompt__channels input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  min-height: 0;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.callback-prompt__channels span {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 248, 234, 0.18);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.callback-prompt__channels input:checked + span {
+  border-color: #d6a34f;
+  background: rgba(214, 163, 79, 0.16);
+  color: #fff0c6;
+}
+
+.callback-prompt__channels input:focus-visible + span {
+  outline: 2px solid #d6a34f;
+  outline-offset: 2px;
+}

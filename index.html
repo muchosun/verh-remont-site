@@ -198,7 +198,7 @@
     </script>
     <noscript><link rel="stylesheet" href="styles.css?v=20261111-form-review" /></noscript>
     <link rel="stylesheet" href="theme-switch.css?v=20260728-brand-zone" />
-    <link rel="stylesheet" href="marketing-legal.css?v=20260819-igor-trust-banner" />
+    <link rel="stylesheet" href="marketing-legal.css?v=20261204-callback-messenger" />
     <link rel="stylesheet" href="service-links.css?v=20260803" />
     <script type="application/ld+json">
       {
@@ -725,7 +725,7 @@
         <div class="site-cta__actions">
           <button class="primary-action cta-glint" type="button" data-quiz-open>Рассчитать бюджет ремонта</button>
           <a class="secondary-action secondary-action--light call-action" href="tel:+79182383059" data-call-button data-phone-label="+7 (918) 238-30-59">Позвонить</a>
-          <button class="secondary-action secondary-action--light" type="button" data-callback-open>Заказать звонок</button>
+          <button class="secondary-action secondary-action--light" type="button" data-callback-open>Написать в мессенджер</button>
         </div>
         <p class="site-cta__links">
           Дополнительно: <a href="https://t.me/verh_rem" target="_blank" rel="noreferrer">Telegram</a>
@@ -778,16 +778,22 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
       </button>
       <span class="callback-prompt__eyebrow">Остались вопросы?</span>
-      <strong id="callback-title">Перезвоним и всё объясним</strong>
-      <p>Оставь номер — спокойно разберём задачу и подскажем, с чего начать.</p>
+      <strong id="callback-title">Обсудим ремонт в мессенджере</strong>
+      <p>Не будем беспокоить звонками: напишем в MAX или Telegram, и спокойно обсудим вашу задачу.</p>
       <form class="callback-prompt__form" id="callback-form">
+        <fieldset class="callback-prompt__channels">
+          <legend class="sr-only">Как удобнее связаться</legend>
+          <label><input type="radio" name="contact_channel" value="max" checked /><span>MAX</span></label>
+          <label><input type="radio" name="contact_channel" value="telegram" /><span>Telegram</span></label>
+          <label><input type="radio" name="contact_channel" value="phone" /><span>Звонок</span></label>
+        </fieldset>
         <label class="sr-only" for="callback-phone">Телефон</label>
         <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
         <label class="form-consent">
           <input type="checkbox" name="personal_data_consent" checked required />
           <span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика</a>.</span>
         </label>
-        <button type="submit">Перезвони мне</button>
+        <button type="submit">Напишите мне</button>
       </form>
       <p class="callback-prompt__status" id="callback-status" role="status" aria-live="polite"></p>
     </aside>
@@ -969,7 +975,7 @@
     </script>
     <script src="assets/js/project-gallery-data.js?v=20260901-1"></script>
     <script src="assets/js/repair-phone-analytics.js?v=20261104-phone-last"></script>
-    <script src="script.js?v=20261113-phone-editing"></script>
+    <script src="script.js?v=20261204-callback-messenger"></script>
     <script type="module" src="assets/js/project-gallery.js?v=20261029-1"></script>
   </body>
 </html>

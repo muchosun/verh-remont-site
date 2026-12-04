@@ -1,9 +1,14 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
-test('callback opens only after explicit interaction, never a timer',()=>{
- const js=read('script.js');assert.doesNotMatch(js,/scheduleCallbackPrompt|callbackPromptDelay|callbackTimerId/);
- assert.match(js,/\[data-callback-open\]/);assert.match(read('index.html'),/data-callback-open>Заказать звонок/);
- const calls=[...js.matchAll(/showCallbackPrompt\(\);/g)];assert.equal(calls.length,1);
+test('messenger prompt appears once per session after 24 s, skips an open quiz or hidden tab, and opens on request',()=>{
+ const js=read('script.js');
+ assert.match(js,/\? 800\n  : 24000;/);assert.match(js,/scheduleCallbackPrompt\(15000\)/);
+ assert.match(js,/document\.visibilityState !== "visible" \|\| quizModal\.classList\.contains\("is-open"\)/);
+ assert.match(js,/if \(!requested && \(callbackSuppressed \|\| hasDismissedCallback\(\)\)\) return;/);
+ assert.match(js,/if \(requested\) callbackPhone\?\.focus\(\);/);
+ assert.match(js,/preloadQuizMediaWhenIdle\(\);\nscheduleCallbackPrompt\(\);/);
+ assert.match(js,/showCallbackPrompt\(true\);/);
+ assert.match(read('index.html'),/data-callback-open>Написать в мессенджер/);
 });
 test('reference standard route contains five steps without the city screen, preserving back tracking',()=>{
  const js=read('remont-kvartir/quiz.js'),c={};
