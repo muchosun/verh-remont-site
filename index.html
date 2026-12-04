@@ -94,8 +94,8 @@
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#e1b663" />
     <link rel="preload" as="font" href="assets/fonts/onest-cyrillic.woff2" type="font/woff2" crossorigin />
     <link rel="preload" as="font" href="assets/fonts/onest-latin.woff2" type="font/woff2" crossorigin />
-    <link rel="preload" as="image" href="assets/brand/verh-wordmark-white-on-black.webp" type="image/webp" />
-    <link rel="preload" as="image" href="v14/assets/web/vk-hero.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/brand/verh-wordmark-white-transparent.webp" type="image/webp" />
+    <link rel="preload" as="image" href="assets/v3/img/hero.webp" type="image/webp" fetchpriority="high" />
     <script>
       (() => {
         const params = new URLSearchParams(window.location.search);
@@ -325,7 +325,11 @@
     <link rel="stylesheet" href="conversion.css?v=20260914" />
     <link rel="stylesheet" href="assets/vendor/photoswipe/photoswipe.css?v=5.4.4" />
     <link rel="stylesheet" href="assets/css/project-gallery.css?v=20261029-1" />
-    <link rel="stylesheet" href="header-v2.css?v=20261204-header-v2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/v3/home-v3.css?v=20261204-v3" />
+    <link rel="stylesheet" href="assets/v3/home-v3-live.css?v=20261204-v3" />
     <!-- Pixel Victory -->
     <script type="text/javascript">
     (function (d, w) {
@@ -340,440 +344,494 @@
     </script>
     <!-- /Pixel Victory -->
   </head>
-  <body>
+  <body class="v3-body">
     <noscript><div><img src="https://mc.yandex.ru/watch/110859289" style="position: absolute; left: -9999px;" alt="" /></div></noscript>
-    <header class="site-header site-header--v2">
-      <a class="brand" href="#top" aria-label="ВЕРХ — в начало страницы">
-        <picture>
-          <source srcset="assets/brand/verh-wordmark-white-transparent.webp" type="image/webp" />
-          <img src="assets/brand/verh-wordmark-white-transparent.png" alt="" width="3360" height="1060" decoding="async" />
-        </picture>
-      </a>
-
-      <nav class="site-nav" aria-label="Разделы страницы">
-        <a href="#projects">Объекты</a>
-        <a href="#tariffs">Тарифы</a>
-        <a href="#services">Услуги</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-
-      <div class="header-actions">
-        <a class="header-messenger" href="https://max.ru/id234207648329_biz" target="_blank" rel="noreferrer"><span class="header-messenger__long">Написать в&nbsp;</span>MAX</a>
-        <button class="header-cta" type="button" data-quiz-open>Рассчитать ремонт</button>
+    <header class="v3 hdr dark" data-v3-header>
+      <div class="wrap hdr__row">
+        <a class="hdr__logo" href="#top" aria-label="ВЕРХ — в начало страницы">
+          <picture>
+            <source srcset="assets/brand/verh-wordmark-white-transparent.webp" type="image/webp" />
+            <img src="assets/brand/verh-wordmark-white-transparent.png" alt="ВЕРХ" width="3360" height="1060" decoding="async" />
+          </picture>
+        </a>
+        <nav class="hdr__nav" aria-label="Разделы страницы">
+          <a href="#tariffs">Тарифы</a>
+          <a href="#projects">Объекты</a>
+          <a href="#reels">Видео</a>
+          <a href="#services">Услуги</a>
+          <a href="#payments">Оплата</a>
+          <a href="/stati/">Статьи</a>
+        </nav>
+        <div class="hdr__actions">
+          <a class="hdr__phone" href="tel:+79182383059" data-tel-track><small>Игорь, руководитель</small>+7 918 238-30-59</a>
+          <div class="ci ci--md ci--dark">
+            <a class="ci__btn" href="https://max.ru/id234207648329_biz" target="_blank" rel="noreferrer" aria-label="Написать Игорю в MAX" title="Написать в MAX"><img src="assets/v3/img/max-logo.png" alt="" width="24" height="24" /></a>
+            <a class="ci__btn" href="https://t.me/verh_rem" target="_blank" rel="noreferrer" aria-label="Написать в Telegram" title="Написать в Telegram"><img src="assets/v3/img/telegram.svg" alt="" width="24" height="24" /></a>
+            <a class="ci__btn ci__call" href="tel:+79182383059" data-tel-track aria-label="Позвонить Игорю: +7 918 238-30-59" title="+7 918 238-30-59"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></a>
+          </div>
+          <button class="btn btn--accent hdr__cta" type="button" data-quiz-open>Рассчитать ремонт</button>
+          <button class="icon-btn hdr__burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
       </div>
+      <nav id="mnav" class="mnav" aria-label="Меню" hidden>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#projects">Объекты</a>
+        <a href="#reels">Видео</a>
+        <a href="#services">Услуги</a>
+        <a href="#payments">Оплата</a>
+        <a href="/stati/">Статьи</a>
+        <button class="btn btn--accent btn--block" type="button" data-quiz-open>Рассчитать ремонт</button>
+      </nav>
     </header>
 
-    <main>
-      <section class="hero" id="top">
-        <div class="hero__media" aria-hidden="true">
-          <img src="v14/assets/web/vk-hero.webp" alt="" width="1280" height="962" decoding="async" fetchpriority="high" />
-          <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-        </div>
-        <div class="hero__content">
-          <h1 class="hero-headline">
-            <span data-hero-variant="control">Ремонт без посредников</span>
-            <span data-hero-variant="trust">Ремонт без посредников</span>
-          </h1>
-          <p>Материалы для ремонта — от 10 000 ₽/м². Работы считаем отдельно и фиксируем в смете.</p>
-          <div class="hero-badges" aria-label="Ключевые условия">
-            <span class="hero-price"><span class="hero-price__label">Косметический</span><strong>от&nbsp;6&nbsp;000&nbsp;₽/м²</strong></span>
-            <span class="hero-price"><span class="hero-price__label">Материалы</span><strong>от&nbsp;10&nbsp;000&nbsp;₽/м²</strong></span>
-            <ul class="hero-conditions">
-              <li>Цена, сроки и порядок оплаты — в договоре.</li>
-              <li>Гарантия на ремонт — 3 года.</li>
+    <main class="v3">
+      <section class="v3-hero dark" id="top">
+        <div class="wrap v3-hero__grid">
+          <div class="v3-hero__copy">
+            <div class="v3-hero__text">
+              <div class="v3-hero__kicker">Ремонт квартир под ключ в Краснодаре</div>
+              <h1 class="v3-hero__h1 hero-headline">
+                <span data-hero-variant="control">Ремонт без посредников</span>
+                <span data-hero-variant="trust">Ремонт без посредников</span>
+              </h1>
+              <p class="v3-hero__lead">Сами делаем работы и закупаем материалы напрямую у производителей. Смета — до старта, цена и сроки — в договоре.</p>
+            </div>
+            <div class="v3-hero__prices">
+              <div><small>Ремонт от</small><b>6 000 <span>₽/м²</span></b></div>
+              <div><small>Материалы от</small><b>10 000 <span>₽/м²</span></b></div>
+            </div>
+            <div class="v3-hero__ctas">
+              <button class="btn btn--accent btn--lg" type="button" data-quiz-open>Рассчитать бюджет ремонта</button>
+              <a class="btn btn--ghost-dark btn--lg call-action" href="tel:+79182383059" data-call-button data-phone-label="+7 (918) 238-30-59">Позвонить</a>
+            </div>
+            <ul class="v3-hero__facts">
+              <li>Гарантия 3 года</li>
+              <li>Договор до выхода на объект</li>
+              <li>Бесплатный замер</li>
             </ul>
           </div>
-          <div class="hero__actions">
-            <button class="primary-action cta-glint" type="button" data-quiz-open>
-              Рассчитать бюджет ремонта
+          <div class="v3-hero__side">
+            <div class="collage">
+              <img class="collage__main" src="assets/v3/img/hero.webp" alt="Гостиная после ремонта ВЕРХ: подсветка и трековый свет" width="1400" height="1053" decoding="async" fetchpriority="high" />
+              <img src="assets/v3/img/obj2.webp" alt="Санузел после ремонта ВЕРХ, тариф Люкс" width="900" height="1091" loading="lazy" decoding="async" />
+              <img src="assets/v3/img/obj1.webp" alt="Спальня после ремонта ВЕРХ, тариф Комфорт" width="900" height="1200" loading="lazy" decoding="async" />
+            </div>
+            <div class="quiz quiz--starter" id="calc">
+              <div class="quiz__top">
+                <div class="quiz__title">Рассчитать бюджет</div>
+                <div class="quiz__count">Шаг 1 из 4</div>
+              </div>
+              <div class="quiz__bar" aria-hidden="true"><i></i></div>
+              <div class="quiz__step" role="group" aria-labelledby="calc-question">
+                <p class="quiz__legend" id="calc-question">Что за квартира?</p>
+                <div class="opts opts--2">
+                  <button class="opt opt--img" type="button" data-hero-apartment="Новостройка">
+                    <img src="assets/v3/img/newbuild.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" />
+                    <span><b>Новостройка</b><small>бетон или предчистовая</small></span>
+                  </button>
+                  <button class="opt opt--img" type="button" data-hero-apartment="Вторичка">
+                    <img src="assets/v3/img/secondary.webp" alt="" width="900" height="1199" loading="lazy" decoding="async" />
+                    <span><b>Вторичка</b><small>старая отделка, демонтаж уточним</small></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust" aria-label="Как мы работаем">
+        <div class="wrap trust__grid">
+          <div><b>3 года</b><span>гарантия на ремонт</span></div>
+          <div><b>30/30/20/20</b><span>оплата по этапам</span></div>
+          <div><b>Напрямую</b><span>материалы от производителей</span></div>
+          <div><b>Официально</b><span>договор и акт приёмки</span></div>
+        </div>
+      </div>
+
+      <section class="v3-section" id="projects">
+        <div class="wrap">
+          <div class="sec-head sec-head--stack">
+            <div class="sec-head__text">
+              <div class="eyebrow">Реальные объекты</div>
+              <h2 class="h2">Посмотри, как выглядит готовый ремонт</h2>
+            </div>
+          </div>
+
+          <div class="project-gallery" data-project-gallery data-project-assets-prefix="assets/projects" data-project-layout="slider">
+            <output class="project-gallery__count" data-project-count hidden>116 фото</output>
+
+            <div class="project-gallery__toolbar">
+              <div class="project-gallery__views" role="group" aria-label="Вид галереи">
+                <button class="project-gallery__tool" type="button" data-project-view="slider" aria-label="Слайдер" title="Слайдер" aria-pressed="true" aria-controls="project-photos"><img src="assets/vendor/lucide/gallery-horizontal-end.svg" width="20" height="20" alt="" /></button>
+                <button class="project-gallery__tool" type="button" data-project-view="grid" aria-label="Сетка фотографий" title="Сетка фотографий" aria-pressed="false" aria-controls="project-photos"><img src="assets/vendor/lucide/grid-2x2.svg" width="20" height="20" alt="" /></button>
+              </div>
+              <div class="project-gallery__navigation" data-project-navigation>
+                <output class="project-gallery__position" data-project-position hidden>1 / 116</output>
+                <button class="project-gallery__tool" type="button" data-project-prev aria-label="Предыдущие фотографии" title="Предыдущие фотографии" aria-controls="project-photos" disabled><img src="assets/vendor/lucide/chevron-left.svg" width="20" height="20" alt="" /></button>
+                <button class="project-gallery__tool" type="button" data-project-next aria-label="Следующие фотографии" title="Следующие фотографии" aria-controls="project-photos"><img src="assets/vendor/lucide/chevron-right.svg" width="20" height="20" alt="" /></button>
+              </div>
+            </div>
+            <div class="project-gallery__track" id="project-photos" data-project-track role="list" aria-label="Фотографии выбранной категории"></div>
+            <button class="project-gallery__more" type="button" data-project-more hidden><img src="assets/vendor/lucide/plus.svg" width="20" height="20" alt="" />Показать ещё фотографии</button>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="v3-section" id="reels">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-head__text">
+              <div class="eyebrow">Видео с объектов</div>
+              <h2 class="h2">Ремонты на видео</h2>
+              <p class="lead">Короткие обзоры готовых квартир: планировка, санузел, отделка, детали.</p>
+            </div>
+          </div>
+          <div class="rail reels__rail">
+            <button type="button" class="reel" data-full="assets/v3/video/reel1.mp4" aria-label="Смотреть видео: Было — стало">
+              <video muted loop playsinline preload="none" poster="assets/v3/img/reel1.webp" data-src="assets/v3/video/reel1-preview.mp4"></video>
+              <span class="reel__shade"></span>
+              <span class="reel__meta"><span class="reel__dur"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>11 с</span><span class="reel__title">Было — стало</span></span>
             </button>
-            <a class="secondary-action call-action" href="tel:+79182383059" data-call-button data-phone-label="+7 (918) 238-30-59">Позвонить</a>
+            <button type="button" class="reel" data-full="assets/v3/video/reel2.mp4" aria-label="Смотреть видео: Из однушки — двушка, полный обход">
+              <video muted loop playsinline preload="none" poster="assets/v3/img/reel2.webp" data-src="assets/v3/video/reel2-preview.mp4"></video>
+              <span class="reel__shade"></span>
+              <span class="reel__meta"><span class="reel__dur"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>27 с</span><span class="reel__title">Из однушки — двушка: полный обход</span></span>
+            </button>
+            <button type="button" class="reel" data-full="assets/v3/video/reel3.mp4" aria-label="Смотреть видео: Санузел 4,65 м² по проекту">
+              <video muted loop playsinline preload="none" poster="assets/v3/img/reel3.webp" data-src="assets/v3/video/reel3-preview.mp4"></video>
+              <span class="reel__shade"></span>
+              <span class="reel__meta"><span class="reel__dur"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>29 с</span><span class="reel__title">Санузел 4,65 м² по проекту</span></span>
+            </button>
+            <button type="button" class="reel" data-full="assets/v3/video/reel4.mp4" aria-label="Смотреть видео: Дизайн-проект и реальность">
+              <video muted loop playsinline preload="none" poster="assets/v3/img/reel4.webp" data-src="assets/v3/video/reel4-preview.mp4"></video>
+              <span class="reel__shade"></span>
+              <span class="reel__meta"><span class="reel__dur"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>33 с</span><span class="reel__title">Дизайн-проект и реальность</span></span>
+            </button>
+            <button type="button" class="reel" data-full="assets/v3/video/reel5.mp4" aria-label="Смотреть видео: Обход квартиры после ремонта">
+              <video muted loop playsinline preload="none" poster="assets/v3/img/reel5.webp" data-src="assets/v3/video/reel5-preview.mp4"></video>
+              <span class="reel__shade"></span>
+              <span class="reel__meta"><span class="reel__dur"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>20 с</span><span class="reel__title">Обход квартиры после ремонта</span></span>
+            </button>
+            <button type="button" class="reel" data-full="assets/v3/video/reel6.mp4" aria-label="Смотреть видео: Две комнаты и тёплый балкон">
+              <video muted loop playsinline preload="none" poster="assets/v3/img/reel6.webp" data-src="assets/v3/video/reel6-preview.mp4"></video>
+              <span class="reel__shade"></span>
+              <span class="reel__meta"><span class="reel__dur"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>12 с</span><span class="reel__title">Две комнаты и тёплый балкон</span></span>
+            </button>
           </div>
         </div>
+        <dialog class="player" aria-label="Видео">
+          <video controls playsinline></video>
+          <button type="button" class="player__close" aria-label="Закрыть видео">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </dialog>
       </section>
 
-      <section class="projects section" id="projects">
-        <div class="section-head projects__head">
-          <div>
-            <span class="section-kicker">Реальные объекты</span>
-            <h2>Посмотри, как выглядит готовый ремонт</h2>
-          </div>
-        </div>
-
-        <div class="project-gallery" data-project-gallery data-project-assets-prefix="assets/projects" data-project-layout="slider">
-          <div class="project-gallery__topbar">
-            <div class="project-gallery__filters" role="tablist" aria-label="Фильтр объектов">
-              <button class="project-gallery__filter is-active" type="button" role="tab" aria-selected="true" data-project-filter="all">Все <span>116</span></button>
-              <button class="project-gallery__filter" type="button" role="tab" aria-selected="false" data-project-filter="standard">Стандарт <span>31</span></button>
-              <button class="project-gallery__filter" type="button" role="tab" aria-selected="false" data-project-filter="comfort">Комфорт <span>35</span></button>
-              <button class="project-gallery__filter" type="button" role="tab" aria-selected="false" data-project-filter="lux">Люкс <span>26</span></button>
-              <button class="project-gallery__filter" type="button" role="tab" aria-selected="false" data-project-filter="details">Свет и детали <span>24</span></button>
-            </div>
-            <output class="project-gallery__count" data-project-count aria-live="polite">116 фото</output>
-          </div>
-
-          <div class="project-gallery__toolbar">
-            <div class="project-gallery__views" role="group" aria-label="Вид галереи">
-              <button class="project-gallery__tool" type="button" data-project-view="slider" aria-label="Слайдер" title="Слайдер" aria-pressed="true" aria-controls="project-photos"><img src="assets/vendor/lucide/gallery-horizontal-end.svg" width="20" height="20" alt="" /></button>
-              <button class="project-gallery__tool" type="button" data-project-view="grid" aria-label="Сетка фотографий" title="Сетка фотографий" aria-pressed="false" aria-controls="project-photos"><img src="assets/vendor/lucide/grid-2x2.svg" width="20" height="20" alt="" /></button>
-            </div>
-            <div class="project-gallery__navigation" data-project-navigation>
-              <output class="project-gallery__position" data-project-position aria-live="polite">1 / 116</output>
-              <button class="project-gallery__tool" type="button" data-project-prev aria-label="Предыдущие фотографии" title="Предыдущие фотографии" aria-controls="project-photos" disabled><img src="assets/vendor/lucide/chevron-left.svg" width="20" height="20" alt="" /></button>
-              <button class="project-gallery__tool" type="button" data-project-next aria-label="Следующие фотографии" title="Следующие фотографии" aria-controls="project-photos"><img src="assets/vendor/lucide/chevron-right.svg" width="20" height="20" alt="" /></button>
+      <section class="v3-section" id="tariffs">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-head__text">
+              <div class="eyebrow">Под ключ: работы + материалы</div>
+              <h2 class="h2">Выбери, каким будет ремонт</h2>
             </div>
           </div>
-          <div class="project-gallery__track" id="project-photos" data-project-track role="list" aria-label="Фотографии выбранной категории"></div>
-          <button class="project-gallery__more" type="button" data-project-more hidden><img src="assets/vendor/lucide/plus.svg" width="20" height="20" alt="" />Показать ещё фотографии</button>
-        </div>
-
-        <p class="projects__privacy" id="projects-privacy"><strong>Адреса квартир не публикуем.</strong> Площадь, ЖК и детали объекта добавим только после согласования с собственниками.</p>
-      </section>
-
-      <section class="tariffs section" id="tariffs">
-        <div class="section-head">
-          <div>
-            <h2>Выбери, каким будет ремонт</h2>
-          </div>
-        </div>
-        <div class="tariff-grid tariff-grid--four">
-          <article class="tariff-card tariff-card--cosmetic">
-            <figure class="tariff-card__visual">
-              <img src="assets/tariffs/finish-cosmetic.webp" alt="Квартира после косметического ремонта" width="1024" height="1536" loading="lazy" decoding="async" />
-              <div class="tariff-card__labels">
-                <span class="tariff-card__badge tariff-card__badge--cosmetic">Под ключ</span>
-                <span class="tariff-card__included"><small>Состав ремонта</small><strong>Работы + материалы</strong></span>
+          <div class="rail tar__grid">
+            <article class="tar">
+              <div class="tar__img"><img src="assets/tariffs/finish-cosmetic.webp" alt="Квартира после косметического ремонта" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+              <div class="tar__body">
+                <div class="tar__price">
+                  <h3 class="h3">Косметический</h3>
+                  <div class="num">от 6 000 ₽/м²</div>
+                  <div class="tar__note">работы + материалы в базовом объёме</div>
+                </div>
+                <p class="tar__lead">Освежим квартиру, когда капитальный ремонт пока не нужен.</p>
+                <details class="tar__more">
+                  <summary>Подробнее о составе</summary>
+                  <ul class="tar__list">
+                  <li>Снимем старые покрытия и подготовим поверхности</li>
+                  <li>Обновим стены, потолок и пол в согласованном объёме</li>
+                  <li>Точный состав закрепим после осмотра</li>
+                </ul>
+                </details>
+                <button class="btn btn--line" type="button" data-tariff-open="cosmetic">Рассчитать стоимость</button>
               </div>
-              <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-            </figure>
-            <div class="tariff-card__body">
-              <h3>Косметический</h3>
-              <strong>от 6 000 ₽/м²</strong>
-              <p class="tariff-card__price-note"><span>работы + материалы</span><span>в базовом объёме</span></p>
-              <p class="tariff-card__composition">Освежим квартиру, когда капитальный ремонт пока не нужен.</p>
-              <ul class="tariff-card__list">
-                <li>Снимем старые покрытия и подготовим поверхности там, где это нужно.</li>
-                <li>Обновим стены, потолок и пол в согласованном объёме.</li>
-                <li>Работы и материалы включены в стоимость. Точный состав закрепим после осмотра.</li>
-              </ul>
-              <button class="tariff-card__action" type="button" data-tariff-open="cosmetic">Рассчитать косметический</button>
-            </div>
-          </article>
-          <article class="tariff-card tariff-card--base">
-            <figure class="tariff-card__visual">
-              <img src="assets/tariffs/finish-standard.webp" alt="Визуальный ориентир ремонта уровня Стандарт" width="1024" height="1536" loading="lazy" decoding="async" />
-              <div class="tariff-card__labels">
-                <span class="tariff-card__badge tariff-card__badge--base">Под ключ</span>
-                <span class="tariff-card__included"><small>Состав сметы</small><strong>Материалы + работы</strong></span>
+            </article>
+            <article class="tar">
+              <div class="tar__img"><img src="assets/tariffs/finish-standard.webp" alt="Ремонт уровня Стандарт" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+              <div class="tar__body">
+                <div class="tar__price">
+                  <h3 class="h3">Стандарт</h3>
+                  <div class="num">10 000 ₽/м²</div>
+                  <div class="tar__note">материалы · работы +10 000 ₽/м²</div>
+                </div>
+                <p class="tar__lead">Квартира, готовая к заезду, без отдельной закупки материалов.</p>
+                <details class="tar__more">
+                  <summary>Подробнее о составе</summary>
+                  <ul class="tar__list">
+                  <li>План и смета до старта, материалы и работы отдельно</li>
+                  <li>Стены, пол, потолок, плитка и чистовая отделка</li>
+                  <li>Двери, сантехника и свет по тарифу</li>
+                </ul>
+                </details>
+                <button class="btn btn--line" type="button" data-tariff-open="standard">Рассчитать стоимость</button>
               </div>
-              <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-            </figure>
-            <div class="tariff-card__body">
-              <h3>Стандарт</h3>
-              <strong>10 000 ₽/м²</strong>
-              <p class="tariff-card__price-note"><span>материалы</span><span>+ работы 10 000 ₽/м²</span></p>
-              <p class="tariff-card__composition">Сделаем квартиру готовой к заезду без отдельной закупки материалов.</p>
-              <ul class="tariff-card__list">
-                <li>До старта составим план и отдельно зафиксируем материалы и работы в смете.</li>
-                <li>Подготовим стены, пол и потолок, затем выполним плитку и чистовую отделку.</li>
-                <li>Установим межкомнатные двери, сантехнику и свет, предусмотренные тарифом.</li>
-              </ul>
-              <button class="tariff-card__action" type="button" data-tariff-open="standard">Выбрать Стандарт</button>
-            </div>
-          </article>
-          <article class="tariff-card tariff-card--accent tariff-card--featured">
-            <figure class="tariff-card__visual">
-              <img src="assets/tariffs/finish-comfort-aircon.webp" alt="Ремонт уровня Комфорт с настенным кондиционером в готовой квартире" width="1007" height="1562" loading="lazy" decoding="async" />
-              <div class="tariff-card__labels">
-                <span class="tariff-card__badge tariff-card__badge--popular">Чаще выбирают</span>
-                <span class="tariff-card__included"><small>Состав сметы</small><strong>Материалы + работы</strong></span>
+            </article>
+            <article class="tar tar--dark">
+              <div class="tar__img"><img src="assets/tariffs/finish-comfort-aircon.webp" alt="Ремонт уровня Комфорт с кондиционером" width="1007" height="1562" loading="lazy" decoding="async" /><span class="tar__badge">Чаще выбирают</span></div>
+              <div class="tar__body">
+                <div class="tar__price">
+                  <h3 class="h3">Комфорт</h3>
+                  <div class="num">15 000 ₽/м²</div>
+                  <div class="tar__note">материалы · работы +10 000 ₽/м²</div>
+                </div>
+                <p class="tar__lead">Больше выбора в отделке, свете и электрике.</p>
+                <p class="tar__gift">Кондиционер (от 50 м²) и рабочий проект в подарок</p>
+                <details class="tar__more">
+                  <summary>Подробнее о составе</summary>
+                  <ul class="tar__list">
+                  <li>Расширенная комплектация, смета до старта</li>
+                  <li>Плиточные, малярные и напольные работы</li>
+                  <li>Дополнительные розетки и выводы</li>
+                </ul>
+                </details>
+                <button class="btn btn--accent" type="button" data-tariff-open="comfort">Рассчитать стоимость</button>
               </div>
-              <span class="tariff-card__promo" aria-label="Акция: кондиционер в подарок">
-                <strong>Кондиционер<br />в подарок</strong>
-              </span>
-              <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-            </figure>
-            <div class="tariff-card__body">
-              <h3>Комфорт</h3>
-              <strong>15 000 ₽/м²</strong>
-              <p class="tariff-card__price-note"><span>материалы</span><span>+ работы 10 000 ₽/м²</span></p>
-              <p class="tariff-card__composition">Больше выбора в отделке, свете и электрике.</p>
-              <ul class="tariff-card__list">
-                <li>До старта согласуем расширенную комплектацию и отдельно зафиксируем работы в смете.</li>
-                <li>Подготовим поверхности и выполним плиточные, малярные и напольные работы.</li>
-                <li>Установим двери, сантехнику и свет; добавим нужные розетки и выводы.</li>
-                <li class="tariff-card__offer"><strong>Кондиционер в подарок</strong> при заказе ремонта от 50 м².</li>
-              </ul>
-              <button class="tariff-card__action" type="button" data-tariff-open="comfort">Выбрать Комфорт</button>
-            </div>
-          </article>
-          <article class="tariff-card tariff-card--bonus">
-            <figure class="tariff-card__visual">
-              <img src="assets/tariffs/finish-lux.webp" alt="Визуальный ориентир ремонта уровня Люкс" width="985" height="1597" loading="lazy" decoding="async" />
-              <div class="tariff-card__labels">
-                <span class="tariff-card__badge tariff-card__badge--bonus">Дизайн в подарок</span>
-                <span class="tariff-card__included"><small>Состав сметы</small><strong>Материалы + работы</strong></span>
+            </article>
+            <article class="tar">
+              <div class="tar__img"><img src="assets/tariffs/finish-lux.webp" alt="Ремонт уровня Люкс" width="985" height="1597" loading="lazy" decoding="async" /><span class="tar__badge">Дизайн в подарок</span></div>
+              <div class="tar__body">
+                <div class="tar__price">
+                  <h3 class="h3">Люкс</h3>
+                  <div class="num">19 000 ₽/м²</div>
+                  <div class="tar__note">материалы · работы +10 000 ₽/м²</div>
+                </div>
+                <p class="tar__lead">Ремонт по проекту под твою планировку и привычки.</p>
+                <p class="tar__gift">Дизайн-проект в подарок</p>
+                <details class="tar__more">
+                  <summary>Подробнее о составе</summary>
+                  <ul class="tar__list">
+                  <li>Дизайн-проект, материалы и свет — до старта</li>
+                  <li>Все работы по утверждённому проекту</li>
+                  <li>Сложные узлы и сценарии освещения</li>
+                </ul>
+                </details>
+                <button class="btn btn--line" type="button" data-tariff-open="lux">Рассчитать стоимость</button>
               </div>
-              <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-            </figure>
-            <div class="tariff-card__body">
-              <h3>Люкс</h3>
-              <strong>19 000 ₽/м²</strong>
-              <p class="tariff-card__price-note"><span>материалы</span><span>+ работы 10 000 ₽/м²</span></p>
-              <p class="tariff-card__composition">Ремонт по проекту, который учитывает твою планировку и привычки.</p>
-              <ul class="tariff-card__list">
-                <li>Подготовим дизайн-проект и до старта согласуем материалы и свет.</li>
-                <li>Выполним отделку и все работы по утверждённому проекту.</li>
-                <li>Реализуем сложные узлы, сценарии освещения и нестандартные решения.</li>
-              </ul>
-              <button class="tariff-card__action" type="button" data-tariff-open="lux">Выбрать Люкс</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="v3-section" id="design-gift">
+        <div class="wrap">
+          <div class="gift">
+            <div class="gift__copy">
+              <div class="eyebrow">Для «Комфорта» и «Люкса»</div>
+              <h2 class="h2">Проект ремонта в подарок</h2>
+              <p class="lead">Бесплатно приедем на замер. При заключении договора подготовим рабочий проект: расстановку мебели, свет, электрику и разводку коммуникаций. Отдельный аванс за проект не нужен.</p>
+              <ol class="gift__steps" aria-label="Как получить проект ремонта">
+                <li><span>01</span>Бесплатный замер</li>
+                <li><span>02</span>Договор на ремонт</li>
+                <li class="is-on"><span>03</span>Проект в подарок</li>
+              </ol>
+              <button class="btn btn--ink btn--lg gift__cta" type="button" data-quiz-open>Записаться на замер</button>
             </div>
-          </article>
-        </div>
-
-        <figure class="tariffs__responsibility">
-          <picture>
-            <source srcset="assets/team/igor-personal-responsibility-v10-handwritten-signature-desktop.webp" type="image/webp" />
-            <img
-              src="assets/team/igor-personal-responsibility-v10-handwritten-signature.png"
-              alt="Игорь на объекте: за ваш ремонт отвечаю лично"
-              width="1536"
-              height="1024"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        </figure>
-      </section>
-
-      <section class="design-gift section" id="design-gift">
-        <div class="design-gift__inner">
-          <figure class="design-gift__visual">
-            <img src="assets/design/renovation-project-plan.webp" alt="План ремонта квартиры с мебелью и инженерными коммуникациями" width="1448" height="1086" loading="lazy" decoding="async" />
-            <span class="design-gift__label">В подарок</span>
-            <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-          </figure>
-          <div class="design-gift__content">
-            <span class="design-gift__eyebrow">Для ремонта под ключ</span>
-            <h2>Проект ремонта в подарок</h2>
-            <p>Бесплатно приедем на замер. При заключении договора на ремонт «Комфорт» или «Люкс» подготовим рабочий проект: расстановку мебели, свет, электрику и разводку коммуникаций.</p>
-            <ol class="design-gift__steps" aria-label="Как получить проект ремонта">
-              <li><span>01</span><strong>Бесплатный замер</strong></li>
-              <li><span>02</span><strong>Договор на ремонт</strong></li>
-              <li><span>03</span><strong>Проект ремонта в подарок</strong></li>
-            </ol>
-            <p class="design-gift__note">Отдельный аванс за проект не нужен. Его состав и условия ремонта закрепим в договоре.</p>
-            <button class="primary-action cta-glint" type="button" data-quiz-open>Записаться на замер</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="materials section" id="materials">
-        <div class="section-head materials__head">
-          <div>
-            <h2>Материалы подберём вместе</h2>
-          </div>
-          <button class="tariff-card__action materials__action cta-glint" type="button" data-quiz-open>Рассчитать ремонт</button>
-        </div>
-        <div class="materials-grid">
-          <article class="material-card">
-            <img src="assets/materials/tile-selection.webp" alt="Выбор плитки и керамогранита" width="1448" height="1086" loading="lazy" decoding="async" />
-            <div><strong>Плитка</strong><span>Покажем варианты для ванной, кухни и прихожей.</span></div>
-          </article>
-          <article class="material-card">
-            <img src="assets/materials/floor-selection.webp" alt="Выбор напольного покрытия" width="1448" height="1086" loading="lazy" decoding="async" />
-            <div><strong>Пол</strong><span>Выберем покрытие, которое подойдёт твоей квартире.</span></div>
-          </article>
-          <article class="material-card">
-            <img src="assets/materials/wall-selection.webp" alt="Выбор обоев и отделки стен" width="1448" height="1086" loading="lazy" decoding="async" />
-            <div><strong>Стены</strong><span>Поможем собрать цвет, обои и фактуру в один интерьер.</span></div>
-          </article>
-        </div>
-        <div class="materials-supply">
-          <figure class="materials-supply__visual">
-            <img src="assets/materials/direct-delivery-warehouse.webp" alt="Разгрузка отделочных материалов на складе" width="1440" height="901" loading="lazy" decoding="async" />
-            <span class="photo-watermark" aria-hidden="true">ВЕРХ</span>
-          </figure>
-          <div class="materials-supply__content">
-            <span>Прямые поставки</span>
-            <h3>Закупаем материалы напрямую у производителей</h3>
-            <p>Покажем доступные варианты, согласуем выбор и привезём материалы на объект. Тебе не придётся ездить по магазинам и собирать всё по отдельности.</p>
-          </div>
-        </div>
-        <div class="materials-note">
-          <span>Понятная смета</span>
-          <strong>Материалы и работы считаем отдельно</strong>
-          <p>После замера соберём общую сумму и закрепим её в договоре.</p>
-        </div>
-      </section>
-
-      <section class="payment-section section" id="payments">
-        <div class="payment-schedule" aria-label="Порядок платежей">
-          <div class="payment-schedule__head">
-            <span>Порядок платежей</span>
-            <p>Бюджет делим на 4 этапа.</p>
-          </div>
-          <div class="payment-schedule__content">
-            <div class="payment-table-wrap">
-              <table class="payment-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Этап</th>
-                    <th scope="col">Платёж</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">Договор</th><td>30%</td></tr>
-                  <tr><th scope="row">Черновые работы</th><td>30%</td></tr>
-                  <tr><th scope="row">Чистовая отделка</th><td>20%</td></tr>
-                  <tr><th scope="row">Приёмка</th><td>20%</td></tr>
-                </tbody>
-              </table>
+            <div class="gift__media">
+              <img class="gift__plan" src="assets/design/renovation-project-plan.webp" alt="План ремонта квартиры с мебелью и инженерными коммуникациями" width="1448" height="1086" loading="lazy" decoding="async" />
+              <figure class="gift__igor">
+                <img src="assets/v3/img/igor-face.webp" alt="Игорь Пономаренко" width="380" height="380" loading="lazy" decoding="async" />
+                <figcaption><b>«За ваш ремонт отвечаю лично»</b><span>Игорь Пономаренко, руководитель</span></figcaption>
+              </figure>
             </div>
-            <button class="payment-schedule__action cta-glint" type="button" data-quiz-open>Рассчитать свой бюджет</button>
           </div>
         </div>
       </section>
 
-      <section class="service-links section" id="services">
-        <div class="service-links__head">
-          <div>
-            <span class="section-kicker">Отдельные услуги</span>
-            <h2>Нужен только один этап ремонта?</h2>
+      <section class="v3-section" id="payments">
+        <div class="wrap pay">
+          <div class="pay__mat" id="materials">
+            <div class="eyebrow">Прямые поставки</div>
+            <h2 class="h2">Материалы подберём вместе</h2>
+            <p class="lead">Закупаем напрямую у производителей, согласуем выбор и привезём на объект. Не придётся ездить по магазинам.</p>
+            <div class="rail pay__mats">
+              <figure><img src="assets/materials/tile-selection.webp" alt="Выбор плитки и керамогранита" width="1448" height="1086" loading="lazy" decoding="async" /><figcaption><b>Плитка</b><span>для ванной, кухни и прихожей</span></figcaption></figure>
+              <figure><img src="assets/materials/floor-selection.webp" alt="Выбор напольного покрытия" width="1448" height="1086" loading="lazy" decoding="async" /><figcaption><b>Пол</b><span>покрытие под твою квартиру</span></figcaption></figure>
+              <figure><img src="assets/materials/wall-selection.webp" alt="Выбор обоев и отделки стен" width="1448" height="1086" loading="lazy" decoding="async" /><figcaption><b>Стены</b><span>цвет, обои и фактура</span></figcaption></figure>
+            </div>
           </div>
-          <p>Можно заказать отдельную работу для комнаты или квартиры. Осмотрим объект, составим смету и заранее назовём итоговую стоимость.</p>
-        </div>
-        <div class="service-links__grid">
-          <a class="service-link-card" href="/design/?city=krasnodar">
-            <img src="assets/design/renovation-project-plan.webp" alt="Дизайн-проект квартиры с планировкой и инженерными схемами" width="1448" height="1086" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>500 ₽/м² с инженеркой · от 30 м²</small><strong>Дизайн-проект квартиры</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/priemka-kvartiry/">
-            <img src="v14/assets/web/quiz-newbuild.webp" alt="Квартира в новостройке перед приёмкой" width="640" height="1138" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 2 990 ₽</small><strong>Приёмка квартиры</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/ukladka-laminata/">
-            <img src="assets/projects/standard/standard_06_msg189.webp" alt="Укладка ламината в готовой комнате" width="1280" height="1707" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 350 ₽/м²</small><strong>Укладка ламината</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/pokleyka-oboev/">
-            <img src="assets/projects/standard/standard_01_msg184.webp" alt="Поклейка обоев в квартире" width="1280" height="1921" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 180 ₽/м²</small><strong>Поклейка обоев</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/shpaklevka-sten/">
-            <img src="assets/tariffs/finish-cosmetic.webp" alt="Шпаклёвка и подготовка стен" width="1024" height="1536" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 240 ₽/м²</small><strong>Шпаклёвка стен</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/ukladka-plitki/">
-            <img src="assets/projects/comfort/comfort_03_msg172.webp" alt="Укладка плитки в душевой" width="1280" height="1707" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 990 ₽/м²</small><strong>Укладка плитки</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/razvodka-santehniki/">
-            <img src="assets/projects/standard/standard_fresh_20260718_msg352.webp" alt="Разводка труб и подключение сантехники" width="1136" height="758" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 1 500 ₽/точка</small><strong>Разводка сантехники</strong></span>
-          </a>
-          <a class="service-link-card" href="/uslugi/natyazhnoy-potolok/">
-            <img src="assets/projects/details/unclassified_20_msg209.webp" alt="Натяжной потолок с линиями света" width="1280" height="960" loading="lazy" decoding="async" />
-            <em class="service-link-card__watermark" aria-hidden="true">ВЕРХ</em>
-            <span><small>от 390 ₽/м²</small><strong>Натяжные потолки</strong></span>
-          </a>
-        </div>
-        <a class="service-links__all" href="/uslugi/">Все услуги для квартиры</a>
-      </section>
-
-      <section class="reviews-section section" id="reviews" data-yandex-reviews>
-        <div class="reviews-section__inner">
-          <h2 class="reviews-section__title">Что о нас говорят</h2>
-          <div class="reviews-section__widget" aria-label="Отзывы о ВЕРХ на Яндекс Картах">
-            <iframe
-              data-yandex-reviews-frame
-              data-src="https://yandex.ru/maps-reviews-widget/136590229738?comments"
-              title="Отзывы о ВЕРХ на Яндекс Картах"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-            ></iframe>
-            <noscript>
-              <iframe
-                src="https://yandex.ru/maps-reviews-widget/136590229738?comments"
-                title="Отзывы о ВЕРХ на Яндекс Картах"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </noscript>
+          <div class="pay__card">
+            <h3 class="h3">Понятная смета и оплата этапами</h3>
+            <p class="lead">Материалы и работы считаем отдельно. После замера соберём общую сумму и закрепим её в договоре.</p>
+            <div class="pay__bar" aria-hidden="true"><i style="flex:30;background:var(--ink)"></i><i style="flex:30;background:#57524a"></i><i style="flex:20;background:#a9a397"></i><i style="flex:20;background:var(--accent)"></i></div>
+            <dl class="pay__list" aria-label="Порядок платежей">
+              <div><dt>Договор</dt><dd>30%</dd></div>
+              <div><dt>Черновые работы</dt><dd>30%</dd></div>
+              <div><dt>Чистовая отделка</dt><dd>20%</dd></div>
+              <div><dt>Приёмка</dt><dd>20%</dd></div>
+            </dl>
+            <button class="btn btn--ink btn--lg btn--block" type="button" data-quiz-open>Рассчитать свой бюджет</button>
           </div>
         </div>
       </section>
 
-      <section class="site-cta" id="contacts">
-        <h2>Готов прикинуть бюджет своей квартиры?</h2>
-        <div class="site-cta__actions">
-          <button class="primary-action cta-glint" type="button" data-quiz-open>Рассчитать бюджет ремонта</button>
-          <a class="secondary-action secondary-action--light call-action" href="tel:+79182383059" data-call-button data-phone-label="+7 (918) 238-30-59">Позвонить</a>
-          <button class="secondary-action secondary-action--light" type="button" data-callback-open>Написать в мессенджер</button>
+      <section class="v3-section" id="services">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-head__text">
+              <div class="eyebrow">Отдельные услуги</div>
+              <h2 class="h2">Нужен только один этап?</h2>
+              <p class="lead">Осмотрим объект, составим смету и заранее назовём итоговую стоимость.</p>
+            </div>
+            <a class="btn btn--line" href="/uslugi/">Все услуги</a>
+          </div>
+          <ul class="svc">
+            <li><a href="/design/?city=krasnodar"><span class="svc__name">Дизайн-проект квартиры</span><span class="svc__price">500 ₽/м²<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/priemka-kvartiry/"><span class="svc__name">Приёмка квартиры</span><span class="svc__price">от 2 990 ₽<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/ukladka-laminata/"><span class="svc__name">Укладка ламината</span><span class="svc__price">от 350 ₽/м²<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/pokleyka-oboev/"><span class="svc__name">Поклейка обоев</span><span class="svc__price">от 180 ₽/м²<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/shpaklevka-sten/"><span class="svc__name">Шпаклёвка стен</span><span class="svc__price">от 240 ₽/м²<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/ukladka-plitki/"><span class="svc__name">Укладка плитки</span><span class="svc__price">от 990 ₽/м²<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/razvodka-santehniki/"><span class="svc__name">Разводка сантехники</span><span class="svc__price">от 1 500 ₽/точка<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+            <li><a href="/uslugi/natyazhnoy-potolok/"><span class="svc__name">Натяжные потолки</span><span class="svc__price">от 390 ₽/м²<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></li>
+          </ul>
         </div>
-        <p class="site-cta__links">
-          Дополнительно: <a href="https://t.me/verh_rem" target="_blank" rel="noreferrer">Telegram</a>
-          · <a href="https://max.ru/id234207648329_biz" target="_blank" rel="noreferrer">MAX</a>
-        </p>
+      </section>
+
+      <section class="v3-section" id="reviews">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="sec-head__text">
+              <div class="eyebrow">Отзывы с Яндекс Карт</div>
+              <h2 class="h2">Что о нас говорят</h2>
+            </div>
+            <div class="rv-nav">
+              <button type="button" class="icon-btn icon-btn--light" data-reviews-prev aria-label="Предыдущие отзывы"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+              <button type="button" class="icon-btn icon-btn--light" data-reviews-next aria-label="Следующие отзывы"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+          </div>
+          <div class="rail rv__rail" data-reviews-track>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r7-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Влада Леонова</b><span>20 июля 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Профи своего дела, ремонт выполнили качественно в срок, без лишней суеты. Рекомендую!!!</p>
+                <div class="rv__photos" data-review-photos="assets/v3/reviews/r7-1.webp assets/v3/reviews/r7-2.webp assets/v3/reviews/r7-3.webp assets/v3/reviews/r7-4.webp assets/v3/reviews/r7-5.webp assets/v3/reviews/r7-6.webp assets/v3/reviews/r7-7.webp"><button type="button" class="rv__photo" data-review-photo="0" aria-label="Фото из отзыва Влада Леонова, 1 из 7"><img src="assets/v3/reviews/r7-1.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="1" aria-label="Фото из отзыва Влада Леонова, 2 из 7"><img src="assets/v3/reviews/r7-2.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="2" aria-label="Фото из отзыва Влада Леонова, 3 из 7"><img src="assets/v3/reviews/r7-3.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /><span class="rv__more">+4</span></button></div>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r4-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Юрий Яхутль</b><span>3 августа 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Спасибо вашей команде 💫 все сделали в срок, качественно. Предоставили широкий выбор материалов. Все подробно рассказали и показали. Помогли подобрать дизайн. И самое приятное что подарили спилит систему. Веселые и отзывчивые ребята 👍 спасибо !!!</p>
+                <div class="rv__photos" data-review-photos="assets/v3/reviews/r4-1.webp assets/v3/reviews/r4-2.webp assets/v3/reviews/r4-3.webp assets/v3/reviews/r4-4.webp assets/v3/reviews/r4-5.webp"><button type="button" class="rv__photo" data-review-photo="0" aria-label="Фото из отзыва Юрий Яхутль, 1 из 5"><img src="assets/v3/reviews/r4-1.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="1" aria-label="Фото из отзыва Юрий Яхутль, 2 из 5"><img src="assets/v3/reviews/r4-2.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="2" aria-label="Фото из отзыва Юрий Яхутль, 3 из 5"><img src="assets/v3/reviews/r4-3.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /><span class="rv__more">+2</span></button></div>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r3-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Сергей Новиков</b><span>24 июля 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Отличная работа! Компания «Верх» — мастера своего дела. Руководитель Игорь Пономаренко лично курировал наш объект, за что отдельное спасибо. Всё сделано чётко, быстро и качественно. Потолок выглядит идеально ровно, стыки не видны. Очень приятно иметь дело с профессионалами, которые не бросают слова на ветер. Если нужен красивый потолок — только сюда!</p>
+                <div class="rv__photos" data-review-photos="assets/v3/reviews/r3-1.webp assets/v3/reviews/r3-2.webp assets/v3/reviews/r3-3.webp assets/v3/reviews/r3-4.webp"><button type="button" class="rv__photo" data-review-photo="0" aria-label="Фото из отзыва Сергей Новиков, 1 из 4"><img src="assets/v3/reviews/r3-1.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="1" aria-label="Фото из отзыва Сергей Новиков, 2 из 4"><img src="assets/v3/reviews/r3-2.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="2" aria-label="Фото из отзыва Сергей Новиков, 3 из 4"><img src="assets/v3/reviews/r3-3.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /><span class="rv__more">+1</span></button></div>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r1-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Владимир Леонов</b><span>20 июля 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Хочу выразить огромную благодарность ребятам за проделанный ремонт! Сделали всё быстро, аккуратно и, главное, по-настоящему качественно. Отдельное спасибо прорабу за то, что всегда был на связи и помогал с выбором материалов. Результатом очень доволен, в квартире стало светло и уютно. Обязательно буду рекомендовать вас друзьям!</p>
+                <div class="rv__photos" data-review-photos="assets/v3/reviews/r1-1.webp assets/v3/reviews/r1-2.webp assets/v3/reviews/r1-3.webp assets/v3/reviews/r1-4.webp"><button type="button" class="rv__photo" data-review-photo="0" aria-label="Фото из отзыва Владимир Леонов, 1 из 4"><img src="assets/v3/reviews/r1-1.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="1" aria-label="Фото из отзыва Владимир Леонов, 2 из 4"><img src="assets/v3/reviews/r1-2.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="2" aria-label="Фото из отзыва Владимир Леонов, 3 из 4"><img src="assets/v3/reviews/r1-3.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /><span class="rv__more">+1</span></button></div>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r5-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Ангелина Юсифова</b><span>7 августа 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Рекомендую , парни профи . Ремонт сделан , нервная система целая 😂, имеется огромный выбор материалов у них , много что интересного что нельзя найти в бау или Леруа . Вообщем рекомендую !</p>
+                <div class="rv__photos" data-review-photos="assets/v3/reviews/r5-1.webp assets/v3/reviews/r5-2.webp assets/v3/reviews/r5-3.webp assets/v3/reviews/r5-4.webp"><button type="button" class="rv__photo" data-review-photo="0" aria-label="Фото из отзыва Ангелина Юсифова, 1 из 4"><img src="assets/v3/reviews/r5-1.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="1" aria-label="Фото из отзыва Ангелина Юсифова, 2 из 4"><img src="assets/v3/reviews/r5-2.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="2" aria-label="Фото из отзыва Ангелина Юсифова, 3 из 4"><img src="assets/v3/reviews/r5-3.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /><span class="rv__more">+1</span></button></div>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r2-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Pavel Sh</b><span>21 июля 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Спасибо огромное ребятам !
+Ремонт делали дистанционно , а это в двойне тяжелее, со всеми задачами и хотелками справились 😄
+Рассказали абсолютно про все нюансы, подобрали материал по каталогу, отлично вписались по цветам и оттенкам.
+Кароче четкий и ответственный подход., Все понравилось 😉
+Обращайтесь, не пожалеете 👌</p>
+                <div class="rv__photos" data-review-photos="assets/v3/reviews/r2-1.webp assets/v3/reviews/r2-2.webp assets/v3/reviews/r2-3.webp"><button type="button" class="rv__photo" data-review-photo="0" aria-label="Фото из отзыва Pavel Sh, 1 из 3"><img src="assets/v3/reviews/r2-1.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="1" aria-label="Фото из отзыва Pavel Sh, 2 из 3"><img src="assets/v3/reviews/r2-2.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button><button type="button" class="rv__photo" data-review-photo="2" aria-label="Фото из отзыва Pavel Sh, 3 из 3"><img src="assets/v3/reviews/r2-3.webp" alt="" width="240" height="320" loading="lazy" decoding="async" /></button></div>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r6-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Юлия Морозова</b><span>21 июля 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Ремонт выполнили аккуратно и качественно, с соблюдением оговоренных сроков, работой очень довольны, воплотили все наши идеи🙏🏻
+Очень рекомендую тем, кто ценит свое время и нервы!</p>
+              </article>
+              <article class="rv">
+                <header class="rv__head"><img class="rv__ava" src="assets/v3/reviews/r8-ava.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><div><b>Кирилл Д.</b><span>27 октября 2026</span></div></header>
+                <div class="rv__stars" aria-label="Оценка 5 из 5"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+                <p class="rv__text">Обратился и был доволен,исполнили что я хотел .</p>
+              </article>
+          </div>
+          <a class="rv__source" href="https://yandex.ru/maps/org/verkh/136590229738/reviews/" target="_blank" rel="noreferrer">Читать на Яндекс Картах</a>
+        </div>
+        <dialog class="rv-viewer" aria-label="Фото из отзыва">
+          <img alt="" />
+          <button type="button" class="rv-viewer__nav rv-viewer__prev" aria-label="Предыдущее фото"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <button type="button" class="rv-viewer__nav rv-viewer__next" aria-label="Следующее фото"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+          <button type="button" class="player__close" aria-label="Закрыть фото"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </dialog>
+      </section>
+
+      <section class="v3-section" id="contacts">
+        <div class="wrap">
+          <div class="cta dark">
+            <div class="cta__copy">
+              <h2 class="h2">Готов прикинуть бюджет своей квартиры?</h2>
+              <p>Предварительный расчёт за пару минут. Или напиши Игорю напрямую — он отвечает за ремонт лично.</p>
+            </div>
+            <div class="cta__actions">
+              <button class="btn btn--accent btn--lg" type="button" data-quiz-open>Рассчитать бюджет ремонта</button>
+              <div class="cta__row">
+                <a class="btn btn--ghost-dark" href="https://max.ru/id234207648329_biz" target="_blank" rel="noreferrer"><img src="assets/v3/img/max-logo.png" alt="" width="20" height="20" />MAX</a>
+                <a class="btn btn--ghost-dark" href="https://t.me/verh_rem" target="_blank" rel="noreferrer"><img src="assets/v3/img/telegram.svg" alt="" width="20" height="20" />Telegram</a>
+                <a class="btn btn--ghost-dark call-action" href="tel:+79182383059" data-call-button data-phone-label="+7 918 238-30-59">Позвонить</a>
+              </div>
+              <button class="btn btn--ghost-dark cta__callback" type="button" data-callback-open>Написать в мессенджер</button>
+              <div class="cta__phone">Игорь: <a href="tel:+79182383059" data-tel-track>+7 918 238-30-59</a></div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="legal-footer" aria-label="Юридическая информация">
-      <div class="legal-footer__inner">
-        <div class="legal-footer__brand">
+    <footer class="v3 ftr" aria-label="Юридическая информация">
+      <div class="wrap ftr__grid">
+        <div class="ftr__brand">
           <img src="assets/brand/verh-wordmark-white-transparent.webp" alt="ВЕРХ" width="3360" height="1060" loading="lazy" decoding="async" />
-          <strong>Работаем официально</strong>
-          <p>Заключаем договор на ремонтно-отделочные работы до выхода на объект.</p>
+          <span>Заключаем договор на ремонтно-отделочные работы до выхода на объект.</span>
+          <span>© 2026 ВЕРХ ремонт</span>
         </div>
-        <div class="legal-footer__facts">
-          <div><span>Исполнитель</span><strong>ИП Пономаренко Игорь Владимирович</strong></div>
-          <div><span>ИНН</span><strong>234207648329</strong></div>
-          <div><span>ОГРНИП</span><strong>324237500512814</strong></div>
+        <div>
+          <b>Работаем официально</b>
+          <span>ИП Пономаренко Игорь Владимирович</span>
+          <span>ИНН 234207648329 · ОГРНИП 324237500512814</span>
+          <a href="https://www.rusprofile.ru/ip/324237500512814" target="_blank" rel="noreferrer noopener">Проверить ИП на Rusprofile</a>
         </div>
-        <ul class="legal-footer__assurances">
-          <li>Стоимость, состав работ, материалы и сроки закрепляем в договоре.</li>
-          <li>Оплату делим на этапы 30 / 30 / 20 / 20.</li>
-          <li>Завершение работ оформляем актом сдачи-приёмки.</li>
-        </ul>
-      </div>
-      <div class="legal-footer__bottom">
-        <span>© 2026 ВЕРХ ремонт</span>
+        <div>
+          <a class="ftr__phone" href="tel:+79182383059" data-tel-track>+7 918 238-30-59</a>
+          <a href="https://t.me/verh_rem" target="_blank" rel="noreferrer">Telegram</a>
+          <a href="https://max.ru/id234207648329_biz" target="_blank" rel="noreferrer">MAX</a>
+          <a href="/stati/">Статьи</a>
+        </div>
         <nav aria-label="Правовые документы">
           <a href="contract.html">Как оформляем договор</a>
           <a href="privacy.html">Политика обработки данных</a>
           <a href="consent.html">Согласие на обработку данных</a>
-          <a href="https://www.rusprofile.ru/ip/324237500512814" target="_blank" rel="noreferrer noopener">Проверить ИП на Rusprofile</a>
           <a href="#payments">Порядок оплаты</a>
-          <a href="/stati/">Статьи</a>
         </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Включить светлую тему" title="Включить светлую тему" aria-pressed="true">
-          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-          </svg>
-        </button>
       </div>
     </footer>
 
-    <div class="mobile-sticky-cta">
-      <button class="cta-glint" type="button" data-quiz-open>Рассчитать ремонт</button>
-      <a class="mobile-sticky-cta__call" href="tel:+79182383059" data-mobile-call aria-label="Позвонить">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18.85a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8.01 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z" />
-        </svg>
-        <span class="sr-only">Позвонить</span>
-      </a>
+    <div class="v3 mbar" aria-label="Быстрые действия">
+      <button class="btn btn--accent" type="button" data-quiz-open>Рассчитать ремонт</button>
+      <div class="ci ci--md ci--dark">
+        <a class="ci__btn" href="https://max.ru/id234207648329_biz" target="_blank" rel="noreferrer" aria-label="Написать в MAX" title="Написать в MAX"><img src="assets/v3/img/max-logo.png" alt="" width="24" height="24" /></a>
+        <a class="ci__btn ci__call" href="tel:+79182383059" data-mobile-call aria-label="Позвонить: +7 918 238-30-59" title="+7 918 238-30-59"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></a>
+      </div>
     </div>
 
     <aside class="callback-prompt" id="callback-prompt" aria-hidden="true" aria-labelledby="callback-title">
@@ -978,7 +1036,8 @@
     </script>
     <script src="assets/js/project-gallery-data.js?v=20260901-1"></script>
     <script src="assets/js/repair-phone-analytics.js?v=20261104-phone-last"></script>
-    <script src="script.js?v=20261204-callback-messenger"></script>
+    <script src="script.js?v=20261204-home-v3"></script>
     <script type="module" src="assets/js/project-gallery.js?v=20261029-1"></script>
+    <script src="assets/v3/home-v3.js?v=20261204-v3" defer></script>
   </body>
 </html>

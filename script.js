@@ -12,8 +12,8 @@ const mainAnalytics = (() => {
     field:["phone", "consent", "area", "form"],
     channel:["max", "telegram"],
     service:["dizayn-proekt", "priemka-kvartiry", "ukladka-laminata", "pokleyka-oboev", "shpaklevka-sten", "ukladka-plitki", "razvodka-santehniki", "natyazhnoy-potolok", "all"],
-    section:["top", "projects", "tariffs", "design-gift", "materials", "payments", "services", "reviews", "contacts"],
-    control:["all", "standard", "comfort", "lux", "details", "slider", "grid", "contract", "privacy", "consent", "company", "top", "projects", "tariffs", "payments", "services", "contacts"],
+    section:["top", "projects", "reels", "tariffs", "design-gift", "materials", "payments", "services", "reviews", "contacts"],
+    control:["all", "standard", "comfort", "lux", "details", "slider", "grid", "contract", "privacy", "consent", "company", "top", "projects", "reels", "tariffs", "payments", "services", "reviews", "contacts", "calc"],
     outcome:["delivered", "not_delivered"], theme:["light", "dark"], variant:["control", "trust"], experiment:["hero-headline-v1"],
   };
   const pending = [];
@@ -46,7 +46,7 @@ const mainAnalytics = (() => {
     if (pending.length < 100) pending.push({name,params:safe});
     if (retryTimer === null) flush();
   }
-  const placement = element => element?.closest(".mobile-sticky-cta") ? "mobile_sticky" : element?.closest(".site-header") ? "header" : element?.closest("footer") ? "footer" : element?.closest("section[id]")?.id || "page";
+  const placement = element => element?.closest(".mobile-sticky-cta, .mbar") ? "mobile_sticky" : element?.closest(".site-header, .hdr") ? "header" : element?.closest("footer") ? "footer" : element?.closest("section[id]")?.id || "page";
   track("main_landing_view");
   const attempted = new WeakSet();
   function trackAttempt(form) {
@@ -490,7 +490,7 @@ function initYandexReviews() {
 function initCallActions() {
   callButtons.forEach((button) => {
     button.addEventListener("click", (event) => {
-      const placement = button.closest(".site-header")
+      const placement = button.closest(".site-header, .hdr")
         ? "header"
         : button.closest(".sticky-cta")
           ? "sticky"
@@ -994,6 +994,33 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("scroll", updateStickyCta, { passive: true });
 window.addEventListener("resize", updateStickyCta);
+
+// Home v3: the first quiz question sits on the first screen; a choice opens the quiz on the area step.
+document.querySelectorAll("[data-hero-apartment]").forEach((button) => {
+  button.addEventListener("pointerenter", prepareQuizMedia, { once: true });
+  button.addEventListener("click", event => {
+    if (event.isTrusted === false) return;
+    if (leadForm.dataset.sending === "true") { openQuiz(button); return; }
+    const apartment = button.dataset.heroApartment;
+    if (!["Новостройка", "Вторичка"].includes(apartment)) return;
+    resetLeadResult();
+    state.leadPhone = "";
+    state.maxStep = 0;
+    setStep(0);
+    openQuiz(button);
+    state.apartment = apartment;
+    trackMetricGoal("quiz_apartment_selected", { apartment });
+    render();
+    setStep(1);
+  });
+});
+
+document.querySelectorAll("[data-tel-track]").forEach((link) => {
+  link.addEventListener("click", event => {
+    if (event.isTrusted === false) return;
+    trackMetricGoal("phone_call", { placement: mainAnalytics.placement(link) });
+  });
+});
 
 document.querySelectorAll("[data-apartment]").forEach((button) => {
   button.addEventListener("click", event => {

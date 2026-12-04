@@ -28,5 +28,5 @@ test('selected channel is sent and drives button and confirmation text, unknown 
 test('channel buttons are styled once for the dark prompt used in both themes and the radios stay keyboard reachable',()=>{
   for(const rule of ['.callback-prompt__channels {','.callback-prompt__channels input:checked + span','.callback-prompt__channels input:focus-visible + span'])assert(css.includes(rule),rule);
   assert.doesNotMatch(css,/callback-prompt__channels input\[type="radio"\] \{[^}]*display:\s*none/);assert.doesNotMatch(css,/data-theme="light"\] \.callback-prompt__channels/);
-  assert.match(html,/marketing-legal\.css\?v=20261204-callback-messenger/);assert.match(html,/script\.js\?v=20261204-callback-messenger/);
+  assert.match(html,/marketing-legal\.css\?v=20261204-callback-messenger/);assert.match(html,/script\.js\?v=20261204-home-v3/);
 });

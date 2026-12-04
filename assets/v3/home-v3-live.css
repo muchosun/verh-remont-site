@@ -1,0 +1,322 @@
+/* Home v3: glue between the design package and the live site.
+   The live quiz modal, callback prompt, project gallery and analytics hooks are kept;
+   this file restyles them inside the .v3 scope and fills gaps the package left. */
+
+/* The package's display font sits on top of the site's own Onest. */
+.v3 {
+  --f-display: "Unbounded", "Onest", "Arial Black", sans-serif;
+  --f-body: "Manrope", "Onest", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Live images carry width/height attributes; keep their ratio unless a component sets a height. */
+:where(.v3) :where(img, video) { height: auto; }
+
+/* The page is a single light design regardless of the old theme switch. */
+html { color-scheme: light; }
+body.v3-body { color: #0f0e0c; }
+
+/* Header */
+.v3.hdr { background: var(--ink); color: var(--ground); }
+.v3 .hdr__logo img { display: block; width: auto; height: 24px; }
+@media (min-width: 768px) { .v3 .hdr__logo img { height: 28px; } }
+.v3 .hdr__cta { font-family: var(--f-body); }
+.v3 .mnav .btn { width: 100%; }
+
+/* Hero */
+.v3 .hero-headline { font-weight: 700; line-height: 1.02; }
+.v3 .hero-headline [data-hero-variant] { font: inherit; }
+.v3 .v3-hero__ctas .call-action { min-width: 0; }
+.v3 .call-action.is-phone-revealed { border-color: var(--accent); background: transparent; color: var(--ground); }
+
+/* First quiz question on the first screen */
+.v3 .quiz--starter .quiz__bar i { width: 25%; }
+.v3 .quiz__legend { margin-bottom: var(--s-1); font-weight: 700; font-size: var(--fs-lg); }
+.v3 button.opt {
+  width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.v3 button.opt:hover { border-color: var(--ink); }
+.v3 button.opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.v3 .opt--img img { aspect-ratio: 16 / 10; height: auto; object-fit: cover; }
+@media (max-width: 767px) {
+  .v3 .opt--img img { aspect-ratio: 4 / 3; }
+}
+
+/* Four tariff cards in one row: «Косметический» must fit the card. */
+@media (min-width: 1180px) {
+  .v3 .tar .h3 { font-size: clamp(18px, 1.35vw + 2px, 24px); }
+}
+
+/* Trust strip sits outside a section */
+.v3 .trust { background: var(--ground); }
+
+/* Project gallery (live script, package look) */
+.v3 .project-gallery {
+  --gallery-text: var(--ink);
+  --gallery-border: var(--line-strong);
+  --gallery-surface: var(--paper);
+  --gallery-accent: var(--ink);
+  max-width: none;
+  gap: var(--s-4);
+}
+.v3 .project-gallery__filter {
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--fs-sm);
+}
+.v3 .project-gallery__filter span { color: var(--muted); }
+.v3 .project-gallery__filter:hover,
+.v3 .project-gallery__filter:focus-visible { border-color: var(--ink); color: var(--ink); }
+.v3 .project-gallery__filter.is-active { border-color: var(--ink); background: var(--ink); color: var(--ground); }
+.v3 .project-gallery__filter.is-active span { color: var(--d-body); }
+.v3 .project-gallery__count { color: var(--muted); font-size: var(--fs-sm); }
+.v3 .project-gallery__tool { border-radius: var(--r-pill); }
+.v3 .project-gallery__tool img,
+.v3 .project-gallery__more img { filter: none; }
+.v3 .project-gallery__more { border-radius: var(--r-pill); font-weight: 700; }
+.v3 .project-gallery__position { color: var(--muted); }
+.v3 .project-gallery__track { scrollbar-color: var(--line-strong) transparent; }
+.v3 .project-gallery__track:focus-visible { outline-color: var(--accent); }
+.v3 .project-gallery__card {
+  flex-basis: clamp(240px, 24vw, 320px);
+  aspect-ratio: 4 / 5;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--sand);
+}
+.v3 .project-gallery__card-caption { min-height: 0; padding: var(--s-3); background: none; }
+.v3 .project-gallery__card-caption span { display: none; }
+.v3 .project-gallery__card-caption strong {
+  justify-self: start;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--ground);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.v3 .project-gallery[data-project-layout="grid"] .project-gallery__card { aspect-ratio: 4 / 5; }
+.v3 .proj__note { margin-top: var(--s-5); max-width: 62ch; }
+@media (max-width: 767px) {
+  .v3 .project-gallery__card { flex-basis: 78%; }
+}
+
+/* Reviews widget loads lazily from the live script */
+.v3 .rev noscript iframe { width: 100%; height: 100%; border: 0; }
+
+/* Contacts */
+.v3 .cta__callback { width: 100%; }
+.v3 .cta__row .call-action.is-phone-revealed { font-size: 13px; }
+
+/* Footer */
+.v3.ftr { margin-top: var(--section); }
+.v3 .ftr__grid > nav { display: flex; flex-direction: column; gap: var(--s-1); }
+.v3 .ftr__brand span { color: var(--d-muted); }
+
+/* Mobile action bar: shown by the live sticky-CTA logic (body.show-sticky-cta). */
+@media (max-width: 767px) {
+  body.show-sticky-cta:not(.modal-open) .v3.mbar { transform: none; visibility: visible; }
+}
+
+/* The old sticky bar and theme toggle are not part of this page anymore. */
+.mobile-sticky-cta { display: none !important; }
+
+/* Keep the callback prompt clear of the mobile bar. */
+@media (max-width: 767px) {
+  body.show-sticky-cta:not(.modal-open) .callback-prompt { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+
+/* Messenger prompt («Обсудим ремонт…»): light card in the package style. */
+body.v3-body .callback-prompt {
+  right: 24px;
+  bottom: 24px;
+  width: min(380px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid #ddd7cc;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 64px rgba(15, 14, 12, 0.18);
+  color: #0f0e0c;
+  font-family: "Manrope", "Onest", system-ui, sans-serif;
+}
+body.v3-body .callback-prompt__close { top: 12px; right: 12px; border-radius: 999px; color: #5c5852; }
+body.v3-body .callback-prompt__close:hover { background: #f3f0ea; color: #0f0e0c; }
+body.v3-body .callback-prompt__eyebrow { color: #5c5852; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; }
+body.v3-body .callback-prompt > strong {
+  margin-top: 10px;
+  font-family: "Unbounded", "Onest", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+body.v3-body .callback-prompt > p:not(.callback-prompt__status) { color: #3a3732; font-size: 15px; line-height: 1.5; }
+body.v3-body .callback-prompt__form { gap: 10px; margin-top: 18px; }
+body.v3-body .callback-prompt__channels { gap: 8px; }
+body.v3-body .callback-prompt__channels span {
+  min-height: 44px;
+  border: 1px solid #bdb6a9;
+  border-radius: 999px;
+  background: transparent;
+  color: #0f0e0c;
+  font-size: 14px;
+  font-weight: 600;
+}
+body.v3-body .callback-prompt__channels input:checked + span { border-color: #0f0e0c; background: #0f0e0c; color: #f3f0ea; }
+body.v3-body .callback-prompt__channels input:focus-visible + span { outline: 3px solid #e2b45c; }
+body.v3-body .callback-prompt__form input[type="tel"] {
+  min-height: 48px;
+  border: 1px solid #bdb6a9;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f0e0c;
+  font-size: 17px;
+}
+body.v3-body .callback-prompt__form input[type="tel"]:focus { border-color: #0f0e0c; box-shadow: 0 0 0 3px rgba(226, 180, 92, 0.35); }
+body.v3-body .callback-prompt__form .form-consent {
+  min-height: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #5c5852 !important;
+}
+body.v3-body .callback-prompt__form .form-consent input[type="checkbox"] { accent-color: #0f0e0c; }
+body.v3-body .callback-prompt__form .form-consent a { color: #0f0e0c; }
+body.v3-body .callback-prompt__form button[type="submit"] {
+  min-height: 52px;
+  border-radius: 999px;
+  background: #e2b45c;
+  color: #0f0e0c;
+  font-size: 16px;
+  font-weight: 700;
+}
+body.v3-body .callback-prompt__form button[type="submit"]:hover { background: #ebc373; }
+body.v3-body .callback-prompt__status { color: #3a3732; }
+body.v3-body .callback-prompt__status.is-success { color: #0f0e0c; font-weight: 600; }
+@media (max-width: 720px) {
+  body.v3-body .callback-prompt { right: 12px; left: 12px; width: auto; padding: 20px; border-radius: 20px; }
+  body.v3-body .callback-prompt > strong { font-size: 20px; }
+}
+
+/* Hero prices: the unit never breaks away from the number. */
+.v3 .v3-hero__prices b { display: inline-flex; align-items: baseline; gap: 0.3em; white-space: nowrap; font-size: clamp(20px, 1.2vw + 14px, 28px); }
+.v3 .v3-hero__prices b span { font-family: var(--f-body); font-size: 0.6em; font-weight: 600; color: var(--d-body); }
+@media (max-width: 359px) {
+  .v3 .v3-hero__prices { grid-template-columns: 1fr; }
+}
+
+/* Tariff cards: short by default, composition under «Подробнее о составе», then the quiz. */
+.v3 .tar__gift { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.v3 .tar--dark .tar__gift { color: var(--accent); }
+.v3 .tar__more { border-top: 1px solid var(--sand); padding-top: var(--s-3); }
+.v3 .tar--dark .tar__more { border-color: var(--d-line); }
+.v3 .tar__more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.v3 .tar__more summary::-webkit-details-marker { display: none; }
+.v3 .tar__more summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform 0.2s ease;
+}
+.v3 .tar__more[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+.v3 .tar__more .tar__list { margin-top: var(--s-2); }
+.v3 .tar__body > .btn { margin-top: auto; }
+
+/* Reviews carousel (texts and photos from Yandex Maps, stored on the site). */
+.v3 .rv-nav { display: none; gap: var(--s-2); }
+@media (min-width: 768px) { .v3 .rv-nav { display: flex; } }
+.v3 .icon-btn--light { border-color: var(--line-strong); color: var(--ink); }
+.v3 .icon-btn--light:hover { border-color: var(--ink); }
+.v3 .rv__rail { align-items: flex-start; }
+.v3 .rv {
+  flex: 0 0 86%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--pad-card);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+}
+@media (min-width: 768px) { .v3 .rv { flex-basis: calc((100% - 2 * var(--grid-gap)) / 2.15); } }
+@media (min-width: 1180px) { .v3 .rv { flex-basis: calc((100% - 2 * var(--grid-gap)) / 3); } }
+.v3 .rv__head { display: flex; align-items: center; gap: var(--s-3); }
+.v3 .rv__head div { display: flex; flex-direction: column; line-height: var(--lh-snug); }
+.v3 .rv__head b { font-weight: 700; }
+.v3 .rv__head span { font-size: var(--fs-xs); color: var(--muted); }
+.v3 .rv__ava { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 50%; object-fit: cover; background: var(--sand); }
+.v3 .rv__stars { display: flex; gap: 2px; color: var(--accent); }
+.v3 .rv__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  white-space: pre-line;
+  color: var(--body);
+  line-height: 1.5;
+}
+.v3 .rv__text.is-open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.v3 .rv__toggle {
+  align-self: flex-start;
+  min-height: 32px;
+  margin-top: calc(var(--s-2) * -1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.v3 .rv__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.v3 .rv__photo { position: relative; padding: 0; border: 0; border-radius: var(--r-sm); overflow: hidden; background: var(--sand); cursor: zoom-in; aspect-ratio: 1; }
+.v3 .rv__photo img { width: 100%; height: 100%; object-fit: cover; }
+.v3 .rv__more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 14, 12, 0.55);
+  color: #fff;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+}
+.v3 .rv__source { display: inline-block; margin-top: var(--s-5); color: var(--muted); font-size: var(--fs-sm); text-underline-offset: 3px; }
+.v3 .rv-viewer { padding: 0; border: 0; border-radius: var(--r-md); background: #000; max-width: min(92vw, 900px); max-height: 90vh; overflow: hidden; }
+.v3 .rv-viewer::backdrop { background: rgba(15, 14, 12, 0.88); }
+.v3 .rv-viewer img { display: block; max-width: min(92vw, 900px); max-height: 90vh; width: auto; height: auto; object-fit: contain; }
+.v3 .rv-viewer .player__close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(15, 14, 12, 0.7); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.v3 .rv-viewer__nav { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; border: 0; border-radius: 999px; background: rgba(15, 14, 12, 0.7); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.v3 .rv-viewer__prev { left: 10px; }
+.v3 .rv-viewer__next { right: 10px; }
+.v3 .rv-viewer.is-single .rv-viewer__nav { display: none; }
+
+/* No light strip under the footer: the mobile bar overlays the page instead of reserving space,
+   and the overscroll area behind the page matches the dark header and footer. */
+html:has(body.v3-body) { background: #0f0e0c; }
+@media (max-width: 767px) {
+  body.v3-body { padding-bottom: 0; }
+}
