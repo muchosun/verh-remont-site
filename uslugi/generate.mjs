@@ -1,6 +1,7 @@
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { PIXEL_VICTORY, V3_VERSION, v3HeadAssets, v3Header, v3Footer } from "../scripts/v3-shell.mjs";
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(await readFile(join(currentDir, "service-data.json"), "utf8"));
@@ -35,6 +36,14 @@ function validateClientCopy(html, pageName) {
   }
 }
 
+const leadScripts = [
+  "/assets/js/smartcaptcha.js?v=20261113-accounting",
+  "/assets/vendor/inputmask-5.0.9.min.js",
+  "/assets/js/phone-input.js?v=20261113-phone-editing",
+  "/assets/js/lead-support.js?v=20261113-accounting",
+];
+const hubScripts = ["/assets/js/lead-support.js?v=20261113-accounting"];
+
 const metrika = `
     <script>
       (function(m,e,t,r,i,k,a){
@@ -47,7 +56,7 @@ const metrika = `
       window.VERH_LEAD_ENDPOINT = "https://functions.yandexcloud.net/d4e8j84veok7kjc043kk";
     </script>`;
 
-function head({ title, description, canonical, stylesheet = "../styles.css" }) {
+function head({ title, description, canonical, scripts = leadScripts }) {
   return `<!doctype html>
 <html lang="ru">
   <head>
@@ -65,68 +74,14 @@ function head({ title, description, canonical, stylesheet = "../styles.css" }) {
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="stylesheet" href="${stylesheet}?v=20260803-measurement" />
+    ${v3HeadAssets([`/assets/v3/services-v3.css?v=${V3_VERSION}`])}
     ${metrika}
-  </head>`;
+${scripts.map((src) => `    <script src="${src}" defer></script>`).join("\n")}
+${PIXEL_VICTORY}  </head>`;
 }
 
-function header(isHub = false) {
-  const navigation = isHub
-    ? `<a href="/">На главную</a>
-        <a href="#services">Услуги</a>
-        <a href="/">Ремонт под ключ</a>
-        <a href="tel:+79182383059" data-call-link>Позвонить</a>`
-    : `<a href="/">На главную</a>
-        <a href="/uslugi/">Все услуги</a>
-        <a href="#prices">Цены</a>
-        <a href="#examples">Примеры</a>`;
-  const action = isHub
-    ? `<a class="button button--outline header-lead" href="#services">Выбрать услугу</a>`
-    : `<button class="button button--outline header-lead" type="button" data-scroll-lead>Заказать замер</button>`;
-
-  return `<header class="preview-header">
-      <a class="preview-brand" href="/" aria-label="ВЕРХ — на главную">
-        <img src="/assets/brand/verh-wordmark-white-on-black.webp" alt="ВЕРХ" width="3360" height="1060" />
-      </a>
-      <nav class="preview-nav" aria-label="Основная навигация">
-        ${navigation}
-      </nav>
-      ${action}
-    </header>`;
-}
-
-function footer() {
-  return `<footer class="preview-footer" id="contacts" data-page-footer>
-      <div class="preview-footer__inner">
-        <div class="preview-footer__brand">
-          <a href="/" aria-label="ВЕРХ — на главную">
-            <img src="/assets/brand/verh-wordmark-white-transparent.webp" alt="ВЕРХ" width="3360" height="1060" loading="lazy" decoding="async" />
-          </a>
-          <strong>Работаем официально</strong>
-          <p>Заключаем договор до начала работ и фиксируем в нём стоимость, объём и сроки.</p>
-        </div>
-        <div class="preview-footer__facts">
-          <div><span>Исполнитель</span><strong>ИП Пономаренко Игорь Владимирович</strong></div>
-          <div><span>ИНН</span><strong>234207648329</strong></div>
-          <div><span>ОГРНИП</span><strong>324237500512814</strong></div>
-        </div>
-        <ul class="preview-footer__assurances">
-          <li>Стоимость и состав работ закрепляем в договоре.</li>
-          <li>Дополнительные работы заранее согласуем.</li>
-          <li>Результат принимаем по акту.</li>
-        </ul>
-      </div>
-      <div class="preview-footer__bottom">
-        <span>© 2026 ВЕРХ ремонт</span>
-        <nav aria-label="Правовые документы">
-          <a href="/contract.html">Как оформляем договор</a>
-          <a href="/privacy.html">Политика обработки данных</a>
-          <a href="/consent.html">Согласие на обработку данных</a>
-          <a href="https://www.rusprofile.ru/ip/324237500512814" target="_blank" rel="noreferrer noopener">Проверить ИП</a>
-        </nav>
-      </div>
-    </footer>`;
-}
+const header = () => v3Header("uslugi");
+const footer = () => v3Footer();
 
 function servicePage(service) {
   const includeCards = service.includes.map(([title, text], index) => `
@@ -157,10 +112,10 @@ function servicePage(service) {
     description: `${service.description} ${service.price}.`,
     canonical: `https://verhremont.ru/uslugi/${service.slug}/`,
   })}
-  <body data-service="${escapeHtml(service.shortTitle)}" data-service-slug="${escapeHtml(service.slug)}">
+  <body class="v3-body v3-inner v3-services" data-service="${escapeHtml(service.shortTitle)}" data-service-slug="${escapeHtml(service.slug)}">
     <noscript><div><img src="https://mc.yandex.ru/watch/110859289" class="metrika-pixel" alt="" /></div></noscript>
     ${header()}
-    <main>
+    <main class="v3">
       <section class="service-hero" id="top">
         <div class="service-hero__media" aria-hidden="true">
           <img src="${escapeHtml(service.heroImage)}" alt="" width="${service.heroWidth}" height="${service.heroHeight}" style="--hero-position:${escapeHtml(service.heroPosition)};--hero-mobile-position:${escapeHtml(service.heroMobilePosition || service.heroPosition)}" fetchpriority="high" decoding="async" />
@@ -286,14 +241,14 @@ function servicePage(service) {
       </section>
     </main>
     ${footer()}
-    <div class="mobile-actions" data-mobile-actions>
+    <div class="v3 mobile-actions" data-mobile-actions>
       <button class="button button--gold" type="button" data-scroll-lead>Заказать замер</button>
       <a class="button button--compact" href="tel:+79182383059" data-call-link aria-label="Позвонить в ВЕРХ">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18.85a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8.01 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z" /></svg>
         <span>Позвонить</span>
       </a>
     </div>
-    <script src="../script.js?v=20260914-specialty" defer></script>
+    <script src="../script.js?v=${V3_VERSION}" defer></script>
   </body>
 </html>
 `;
@@ -302,16 +257,17 @@ function servicePage(service) {
 function hubPage(services) {
   const cards = services.map((service) => `
           <article class="service-card">
-            <a class="service-card__media" href="${escapeHtml(service.slug)}/" aria-label="Открыть: ${escapeHtml(service.shortTitle)}">
+            <a class="service-card__media" href="${escapeHtml(service.href || `${service.slug}/`)}" aria-label="Открыть: ${escapeHtml(service.shortTitle)}">
               <img src="${escapeHtml(service.heroImage)}" alt="${escapeHtml(service.shortTitle)}" width="${service.heroWidth}" height="${service.heroHeight}" loading="lazy" decoding="async" style="--hero-position:${escapeHtml(service.heroPosition)};--hero-mobile-position:${escapeHtml(service.heroMobilePosition || service.heroPosition)}" />
               ${mediaWatermark()}
             </a>
             <div class="service-card__body">
               <p>${escapeHtml(service.minimum)}</p>
-              <h2><a href="${escapeHtml(service.slug)}/">${escapeHtml(service.shortTitle)}</a></h2>
+              <h2><a href="${escapeHtml(service.href || `${service.slug}/`)}">${escapeHtml(service.shortTitle)}</a></h2>
               <strong>${escapeHtml(service.price)}</strong>
-              <span>${escapeHtml(service.priceNote)}</span>
-              <a class="service-card__link" href="${escapeHtml(service.slug)}/">Узнать стоимость</a>
+              <span>${escapeHtml(service.priceNote)}</span>${service.extraNote ? `
+              <span>${escapeHtml(service.extraNote)}</span>` : ""}
+              <a class="service-card__link" href="${escapeHtml(service.href || `${service.slug}/`)}">Узнать стоимость</a>
             </div>
           </article>`).join("");
 
@@ -319,11 +275,11 @@ function hubPage(services) {
     title: "Услуги для квартиры в Краснодаре — ВЕРХ",
     description: "Дизайн-проект, приёмка квартиры от застройщика и отделочные работы в Краснодаре.",
     canonical: "https://verhremont.ru/uslugi/",
-    stylesheet: "styles.css",
+    scripts: hubScripts,
   })}
-  <body class="hub-page">
+  <body class="v3-body v3-inner v3-services hub-page">
     ${header(true)}
-    <main>
+    <main class="v3">
       <section class="hub-hero">
         <div class="hub-hero__media" aria-hidden="true">
           <img src="/assets/tariffs/finish-cosmetic.webp" alt="" width="1024" height="1536" fetchpriority="high" decoding="async" />
@@ -361,7 +317,7 @@ function hubPage(services) {
       </section>
     </main>
     ${footer()}
-    <script src="script.js?v=20260914-specialty" defer></script>
+    <script src="script.js?v=${V3_VERSION}" defer></script>
   </body>
 </html>
 `;

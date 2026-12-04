@@ -3,10 +3,12 @@
   "specialties": [
     {
       "slug": "dizayn-proekt",
+      "href": "/design/?city=krasnodar",
       "shortTitle": "Дизайн-проект квартиры",
       "price": "500 ₽/м²",
-      "priceNote": "с инженеркой · договор до 31 октября 2026",
-      "minimum": "Для квартир от 30 м²",
+      "priceNote": "Для квартир от 30 м²",
+      "extraNote": "с инженеркой · от 30 м²",
+      "minimum": "Проект для ремонта",
       "heroImage": "/assets/design/renovation-project-plan.webp",
       "heroWidth": 1448,
       "heroHeight": 1086,
