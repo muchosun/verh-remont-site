@@ -1,0 +1,102 @@
+/* v3 skin for the design landing: fonts, colours, radii and buttons of the new homepage.
+   Loaded last. Sections, texts, quiz, city logic and JS hooks are untouched. */
+
+:root {
+  --canvas: #0f0e0c;
+  --surface: #1c1a17;
+  --raised: #24221f;
+  --text: #f3f0ea;
+  --secondary: #cfc9be;
+  --line: #34312c;
+  --accent: #e2b45c;
+  --gold-light: #ebc373;
+  --f-display: "Unbounded", "Arial Black", sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+
+body, .specialty-page { font-family: var(--f-body); }
+
+/* Display type instead of the serif headings */
+.specialty-page .service-hero h1,
+.estimate-band h2,
+.editorial-heading h2, .section-heading h2, .story-heading h2, .lead-copy h2,
+.repair-bridge h2 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.specialty-page .service-hero h1 { font-size: clamp(38px, 3vw + 20px, 60px); letter-spacing: -.02em; }
+.estimate-band h2 { font-size: clamp(22px, 1vw + 16px, 28px); }
+.editorial-heading h2, .section-heading h2, .story-heading h2, .lead-copy h2,
+.repair-bridge h2 { font-size: clamp(26px, 1.6vw + 18px, 42px); }
+.selected-grid h3, .story-steps h3, .specialty-page .offer-card h3, .deliverable h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+.selected-grid h3 { font-size: clamp(18px, .6vw + 15px, 22px); }
+.story-steps h3, .specialty-page .offer-card h3 { font-size: clamp(20px, .8vw + 16px, 26px); }
+.deliverable h3 { font-size: 19px; }
+.estimate-result output,
+.specialty-page .offer-card__price strong { font-family: var(--f-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.section-label { letter-spacing: .12em; }
+
+/* Homepage dark surfaces instead of the green and grey ones */
+.specialty-page .preview-header { background: var(--canvas); }
+.estimate-band { background: var(--surface); border-color: var(--line); }
+.estimate-input input { border-color: #57524a; }
+.specialty-page .section-dark { background: var(--surface); }
+.specialty-page .process-list li { border-color: var(--line); }
+.process-list li p, .repair-bridge p { color: var(--secondary); }
+.specialty-page .offer-card--featured { background: var(--raised); }
+.specialty-page .preview-footer { background: var(--canvas); }
+.specialty-page .mobile-actions { background: rgba(15, 14, 12, .96); }
+
+/* Pill buttons */
+.button,
+.specialty-page .button,
+.mobile-actions .button--compact { border-radius: 999px; }
+.specialty-page .button--gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.specialty-page .button--outline { border-color: #57524a; }
+.specialty-page .button--outline:hover { background: var(--text); border-color: var(--text); color: var(--canvas); }
+
+/* Homepage radii */
+.specialty-page .offer-card,
+.deliverable,
+.album-viewer { border-radius: 24px; overflow: hidden; }
+.selected-grid img { border-radius: 16px; }
+.specialty-page .service-form input,
+.specialty-page .service-form select,
+.specialty-page .service-form textarea,
+.city-picker input,
+.brief-area-presets button,
+.album-select select { border-radius: 12px; }
+.album-icon { border-radius: 999px; }
+.album-thumbnail { border-radius: 12px; }
+.specialty-page .service-form input,
+.specialty-page .service-form select,
+.specialty-page .service-form textarea,
+.brief-area-presets button { background: var(--raised); border-color: #57524a; }
+.brief-area-presets button[aria-pressed=true] { border-color: var(--accent); background: #3a3020; }
+.brief-quiz progress { accent-color: var(--accent); background: var(--line); border-radius: 999px; overflow: hidden; }
+.brief-quiz progress::-webkit-progress-bar { background: var(--line); }
+.brief-quiz progress::-webkit-progress-value { background: var(--accent); }
+.brief-quiz legend { font-family: var(--f-display); font-weight: 500; letter-spacing: -.01em; }
+
+@media (max-width: 760px) {
+  .specialty-page .service-hero h1 { font-size: clamp(28px, 8vw, 40px); }
+  .editorial-heading h2, .section-heading h2, .story-heading h2, .lead-copy h2,
+  .repair-bridge h2 { font-size: clamp(24px, 6.8vw, 30px); }
+  .brief-quiz legend { font-size: 20px; }
+  .specialty-page .offer-card, .deliverable, .album-viewer { border-radius: 16px; }
+}
+
+@media (max-width: 360px) {
+  .specialty-page .service-hero h1 { font-size: 25px; }
+}
+
+.specialty-page .brief-quiz__back { background: transparent; border: 1px solid #57524a; color: var(--text); }
+.specialty-page .brief-quiz__back:hover { border-color: var(--text); }
