@@ -1,0 +1,89 @@
+/* v3 skin for the calculator landing: fonts, colours, radii and buttons of the new homepage.
+   Loaded after styles.css. Layout, steps, texts and JS hooks are untouched. */
+
+:root {
+  --bg: #0f0e0c;
+  --surface: #1c1a17;
+  --surface-raised: #24221f;
+  --line: #34312c;
+  --line-strong: rgba(226, 180, 92, .7);
+  --text: #f3f0ea;
+  --muted: #a9a397;
+  --accent: #e2b45c;
+  --accent-soft: #ebc373;
+  --ink: #0f0e0c;
+  --radius: 16px;
+  --f-display: "Unbounded", "Arial Black", sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+
+body { font-family: var(--f-body); }
+
+/* Display type */
+h1, h2,
+.welcome-proof strong,
+.estimate-card > strong,
+.payment-grid strong,
+.area-grid strong {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -.015em;
+}
+h1, h2 { line-height: 1.08; text-wrap: balance; font-size: clamp(28px, 2.6vw, 46px); }
+.welcome-copy h1 { font-size: clamp(34px, 3.8vw, 54px); letter-spacing: -.02em; }
+.estimate-card > strong { font-size: clamp(28px, 3.2vw, 44px); font-variant-numeric: tabular-nums; }
+.welcome-proof strong,
+.payment-grid strong,
+.area-grid strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.image-choice__body strong,
+.result-choice strong,
+.welcome-question strong,
+.welcome-action--primary strong { font-family: var(--f-display); font-weight: 500; letter-spacing: -.01em; }
+
+/* Kickers like the homepage eyebrow */
+.welcome-copy__kicker,
+.intro-copy__kicker { letter-spacing: .12em; }
+
+/* Pill buttons */
+.submit-button,
+.call-action,
+.welcome-action--primary,
+.area-form__control button { border-radius: 999px; }
+.submit-button { padding: 0 28px; font-weight: 700; }
+.submit-button:hover,
+.call-action:hover { background: var(--accent-soft); }
+.area-form input { border-radius: var(--radius) 0 0 var(--radius); }
+
+/* Larger cards get the homepage radius */
+.welcome-visual,
+.closing-offer,
+.estimate-card,
+.intro-carousel__slide { border-radius: 24px; }
+.result-choice__label { border-radius: 999px; }
+
+@media (max-width: 860px) {
+  .welcome-copy h1 { font-size: clamp(30px, 4.6vw, 40px); }
+  h2 { font-size: clamp(26px, 7vw, 36px); }
+}
+
+@media (max-width: 560px) {
+  .closing-offer__body ul { column-gap: 10px; }
+  .closing-offer__body li { gap: 6px; font-size: 11.5px; letter-spacing: -.02em; }
+  .closing-offer__body li span { width: 22px; height: 22px; flex-basis: 22px; }
+  .welcome-copy h1 { font-size: clamp(26px, 7.4vw, 32px); }
+  .welcome-visual,
+  .closing-offer,
+  .estimate-card,
+  .intro-carousel__slide { border-radius: 16px; }
+}
+
+@media (max-height: 900px) and (min-width: 861px) {
+  h2 { font-size: clamp(28px, 2.4vw, 40px); }
+  .welcome-copy h1 { font-size: clamp(34px, 3.2vw, 44px); }
+}
+
+@media (max-height: 720px) and (max-width: 560px) {
+  .welcome-copy h1 { font-size: clamp(24px, 7vw, 28px); }
+}
+
+.pswp { font-family: var(--f-body); }
