@@ -66,7 +66,7 @@ test('design stylesheet is scoped so the live quiz modal keeps its own tokens', 
   assert.doesNotMatch(css, /data-astro-cid/);
   assert.match(liveCss, /body\.show-sticky-cta:not\(\.modal-open\) \.v3\.mbar/);
   const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(links.at(-1), 'assets/v3/home-v3-live.css?v=20261206-rent');
+  assert.equal(links.at(-1), 'assets/v3/home-v3-live.css?v=20261206-rent-photo');
   assert.match(html, /<script src="assets\/v3\/home-v3\.js\?v=20261204-v3" defer><\/script>/);
 });
 

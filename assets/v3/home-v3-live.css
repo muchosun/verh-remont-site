@@ -321,10 +321,11 @@ html:has(body.v3-body) { background: #0f0e0c; }
   body.v3-body { padding-bottom: 0; }
 }
 
-/* Rental repair offer under the tariffs: a separate entry to /arenda-remont/ without a fifth tariff card. */
+/* Rental repair offer under the tariffs: a separate entry to /arenda-remont/ without a fifth tariff card.
+   The photo column stays narrow and anchored right: the left ~40% of the render is a blank wall. */
 .rent { display: grid; margin-top: var(--grid-gap); border-radius: var(--r-lg); overflow: hidden; }
-.rent__img { position: relative; aspect-ratio: 16 / 9; background: #24221f; }
-.rent__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.rent__img { position: relative; aspect-ratio: 4 / 3; background: #24221f; }
+.rent__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .rent__body { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--pad-card); }
 .rent__kicker { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .rent__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); padding-bottom: var(--s-3); border-bottom: 1px solid var(--d-line); }
@@ -336,8 +337,11 @@ html:has(body.v3-body) { background: #0f0e0c; }
 @media (min-width: 768px) {
   .rent { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .rent__img { aspect-ratio: auto; min-height: 100%; }
+  .rent__img img { object-position: 80% 50%; }
   .rent__body { padding: var(--s-7) var(--pad-panel) var(--s-7) var(--s-7); justify-content: center; }
 }
 @media (min-width: 1180px) {
-  .rent { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .rent { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .rent__body { max-width: 620px; }
+  .rent__img img { object-position: 100% 50%; }
 }
