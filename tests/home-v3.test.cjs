@@ -66,7 +66,7 @@ test('design stylesheet is scoped so the live quiz modal keeps its own tokens', 
   assert.doesNotMatch(css, /data-astro-cid/);
   assert.match(liveCss, /body\.show-sticky-cta:not\(\.modal-open\) \.v3\.mbar/);
   const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(links.at(-1), 'assets/v3/home-v3-live.css?v=20261204-v3');
+  assert.equal(links.at(-1), 'assets/v3/home-v3-live.css?v=20261206-rent');
   assert.match(html, /<script src="assets\/v3\/home-v3\.js\?v=20261204-v3" defer><\/script>/);
 });
 
@@ -106,4 +106,13 @@ test('automatic callback prompt waits while the first-screen quiz card is on scr
   assert.match(schedule, /document\.querySelector\("#calc"\)/);
   assert.ok(schedule.indexOf('if (heroQuizInView())') < schedule.indexOf('showCallbackPrompt();'), 'checked before showing');
   assert.match(schedule, /if \(heroQuizInView\(\)\) \{\s*scheduleCallbackPrompt\(\d+\);\s*return;/);
+});
+
+test('rental repair offer sits under the four tariffs and links to its landing', () => {
+  const tariffs = main.slice(main.indexOf('id="tariffs"'), main.indexOf('id="design-gift"'));
+  assert.equal((tariffs.match(/<article class="tar[ "]/g) || []).length, 4, 'still four tariff cards');
+  assert.match(tariffs, /class="rent dark"/);
+  assert.match(tariffs, /17 000 ₽\/м²/);
+  assert.match(tariffs, /работы и материалы вместе/);
+  assert.match(tariffs, /href="\/arenda-remont\/"/);
 });

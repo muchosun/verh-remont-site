@@ -165,3 +165,9 @@ test('quiz source is isolated and has no inline event handlers or public helper 
   assert.equal(html.includes('assets/js/main-analytics.js'),false);
   assert.doesNotMatch(html,/\son(?:click|submit)\s*=/i);
 });
+test('rental repair link from the tariffs is a service click, not a paid goal',()=>{
+  const f=fixture({designLink:'/arenda-remont/'});f.links.at(-1).events.click();
+  assert.equal(f.goals.at(-1).name,'main_service_click');
+  assert.equal(f.goals.at(-1).params.service,'arenda-remont');
+  assert.equal(f.goals.some(x=>x.name==='quiz_lead_success'),false);
+});

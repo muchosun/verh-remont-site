@@ -11,7 +11,7 @@ const mainAnalytics = (() => {
     tariff:["cosmetic", "standard", "comfort", "lux"],
     field:["phone", "consent", "area", "form"],
     channel:["max", "telegram"],
-    service:["dizayn-proekt", "priemka-kvartiry", "ukladka-laminata", "pokleyka-oboev", "shpaklevka-sten", "ukladka-plitki", "razvodka-santehniki", "natyazhnoy-potolok", "all"],
+    service:["dizayn-proekt", "priemka-kvartiry", "ukladka-laminata", "pokleyka-oboev", "shpaklevka-sten", "ukladka-plitki", "razvodka-santehniki", "natyazhnoy-potolok", "arenda-remont", "all"],
     section:["top", "projects", "reels", "tariffs", "design-gift", "materials", "payments", "services", "reviews", "contacts"],
     control:["all", "standard", "comfort", "lux", "details", "slider", "grid", "contract", "privacy", "consent", "company", "top", "projects", "reels", "tariffs", "payments", "services", "reviews", "contacts", "calc"],
     outcome:["delivered", "not_delivered"], theme:["light", "dark"], variant:["control", "trust"], experiment:["hero-headline-v1"],
@@ -84,8 +84,8 @@ const mainAnalytics = (() => {
     let url;
     try { url = new URL(raw,location.href); } catch { return; }
     if (["max.ru", "t.me"].includes(url.hostname)) track("main_messenger_click",{channel:url.hostname === "max.ru" ? "max" : "telegram",placement:at});
-    else if (url.origin === location.origin && (url.pathname.startsWith("/uslugi/") || url.pathname === "/design/" || url.pathname === "/design")) {
-      const service = url.pathname === "/design/" || url.pathname === "/design" ? "dizayn-proekt" : url.pathname.split("/").filter(Boolean)[1] || "all";
+    else if (url.origin === location.origin && (url.pathname.startsWith("/uslugi/") || url.pathname === "/design/" || url.pathname === "/design" || url.pathname === "/arenda-remont/")) {
+      const service = url.pathname === "/design/" || url.pathname === "/design" ? "dizayn-proekt" : url.pathname === "/arenda-remont/" ? "arenda-remont" : url.pathname.split("/").filter(Boolean)[1] || "all";
       track("main_service_click",{service,placement:at});
     } else if (raw.startsWith("#")) track("main_interaction",{action:"navigation",control:raw.slice(1),placement:at});
     else {
