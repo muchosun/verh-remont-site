@@ -71,3 +71,26 @@ dialog.gallery-dialog { background: var(--ink); border-radius: 16px; }
   dialog h2 { font-size: 21px; }
   .lock-image img { border-radius: 16px; }
 }
+
+/* Hero photo: the left ~40% of the render is a blank wall, so the frame is anchored to the right edge
+   (kitchen, window, sofa). Desktop puts text and photo side by side, like the homepage hero. */
+.hero-image { object-position: 100% 50%; }
+@media (max-width: 900px) {
+  .hero-image { width: calc(100% - 48px); margin: 0 auto 8px; aspect-ratio: 5 / 4; border-radius: 16px; }
+}
+@media (max-width: 700px) {
+  .hero-image { width: calc(100% - 32px); aspect-ratio: 5 / 4; object-position: 100% 50%; }
+}
+@media (min-width: 901px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 16px 0 72px;
+  }
+  .hero .hero-inner { width: auto; margin: 0; padding: 24px 0; }
+  .hero-image { width: 100%; height: auto; aspect-ratio: 6 / 5; border-radius: 24px; }
+}
