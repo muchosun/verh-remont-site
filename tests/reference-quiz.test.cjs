@@ -11,7 +11,8 @@ test('area remains numeric; optional ceiling is transmitted as entered text',()=
  const code=js.slice(js.indexOf('function parseDimensions('),js.indexOf('function phoneDigits(')),c={};vm.runInNewContext(code,c);
  for(const ceiling of ['270','2.7','2,7 м','не знаю','','150','501','270 см'])assert.deepEqual(JSON.parse(JSON.stringify(c.parseDimensions('63,5',ceiling))),{area:63.5,ceiling});
  for(const area of ['1','4','12','19','1000'])assert.equal(c.parseDimensions(area,'').area,Number(area));
- for(const area of ['','0','0.5','63 м²','NaN','1e2','1001'])assert.equal(c.parseDimensions(area,'любая высота'),null,area);
+ for(const area of ['','0','0.5','NaN','1e2','1001','сорок','70-60','2 комнаты','65 м2 и балкон','999-1003'])assert.equal(c.parseDimensions(area,'любая высота'),null,area);
+ for(const [area,want] of [['63 м²',63],['63м2',63],['65 м',65],['65 кв.м',65],['65 кв. м.',65],['65 кв',65],['65 квадратов',65],['65 метров',65],['около 60',60],['Примерно 45,5 м²',45.5],['60-70',65],['60 – 70 кв.м',65],[' 58 ',58]])assert.equal(c.parseDimensions(area,'').area,want,area);
  assert.equal(c.parseDimensions('65','x'.repeat(121)),null);
 });
 test('dimensions preserve both answers without numeric constraints on ceiling',()=>{

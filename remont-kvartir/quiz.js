@@ -34,9 +34,14 @@
     try{window.ym(110859289,'reachGoal',event,safe);}catch{}
   }
   function parseDimensions(areaValue,ceilingValue){
-    const areaText=String(areaValue??'').trim(),ceilingText=String(ceilingValue??'').trim();
-    if(!/^\d+(?:[.,]\d+)?$/.test(areaText)||ceilingText.length>120)return null;
-    const area=Number(areaText.replace(',','.')),ceiling=ceilingText;
+    const ceilingText=String(ceilingValue??'').trim();
+    // Visitors often type units or a rough range: «65 м²», «около 60», «60-70 кв.м». A range counts as its midpoint.
+    const areaText=String(areaValue??'').trim().toLowerCase().replace(/²/g,'2').replace(/\s+/g,' ');
+    const match=/^(?:(?:около|примерно|приблизительно|где-?то|~|≈)\s*)?(\d+(?:[.,]\d+)?)(?:\s*[-–—]\s*(\d+(?:[.,]\d+)?))?\s*(?:(?:кв\.?\s*)?м(?:етр[а-я]*)?\.?\s*2?|квадрат[а-я]*|кв\.?)?\s*$/.exec(areaText);
+    if(!match||ceilingText.length>120)return null;
+    const low=Number(match[1].replace(',','.')),high=match[2]?Number(match[2].replace(',','.')):low;
+    if(high<low)return null;
+    const area=(low+high)/2,ceiling=ceilingText;
     if(!Number.isFinite(area)||area<1||area>1000)return null;
     return{area:Math.round(area*10)/10,ceiling};
   }
@@ -79,7 +84,7 @@
     if(state.sending||state.submitted)return;clearAuto();remember();
     const step=steps[state.step],answer=state.answers[step.id];
     if(step.options&&(!answer||Array.isArray(answer)&&!answer.length)){fail('Выберите хотя бы один вариант.');return;}
-    if(step.id==='dimensions'&&!parseDimensions(state.answers.area,state.answers.ceiling)){fail('Укажите площадь числом от 1 до 1 000.',form.elements.area);return;}
+    if(step.id==='dimensions'&&!parseDimensions(state.answers.area,state.answers.ceiling)){fail('Напишите площадь цифрами, например 65. Можно примерно.',form.elements.area);return;}
     if(step.id==='contact'){await submit();return;}
     const goal={property:'quiz_apartment_selected',dimensions:'quiz_area_selected',repair:'quiz_tariff_selected'}[step.id];
     if(goal)track(goal,{step:state.step+1});
