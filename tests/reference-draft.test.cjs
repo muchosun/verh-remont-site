@@ -49,7 +49,9 @@ test('abandoning the quiz or the page saves immediately, explicit submit cancels
   assert.match(js,/\.\.\.\(draftReceipt\?\{draftReceipt\}:\{\}\)\};/);
 });
 test('contact step tells the visitor that answers are saved after the number is typed',()=>{
-  assert.match(js,/const draftNote='После ввода номера ответы сразу сохранятся для расчёта, даже если не успеете нажать кнопку\.';/);
+  assert.match(js,/const draftNote='Номер и ответы сохраняются сразу после ввода\.';/);
   const block=js.slice(js.indexOf("else if(step.id==='contact'){"),js.indexOf('}else{',js.indexOf("else if(step.id==='contact'){")));
-  assert(block.indexOf('${esc(draftNote)}')>0&&block.indexOf('${esc(draftNote)}')<block.indexOf('name="personal_data_consent"'));
+  // The notice is part of the consent text, next to the box the visitor ticks.
+  const consent=block.slice(block.indexOf('name="personal_data_consent"'),block.indexOf('</label>',block.indexOf('name="personal_data_consent"')));
+  assert(consent.includes('${esc(draftNote)}'));
 });

@@ -13,21 +13,33 @@ test('channel helper falls back to MAX for unknown or missing values',()=>{
  assert.equal(c.currentChannel(),'max');c.state.answers.channels=['telegram'];assert.equal(c.currentChannel(),'telegram');
  for(const bad of [[],[''],['sms'],[undefined]]){c.state.answers.channels=bad;assert.equal(c.currentChannel(),'max');}
 });
-test('speed note names the chosen channel; purpose note and trust badges make no sales claims',()=>{
+test('speed note names the chosen channel; trust badges make no sales claims',()=>{
  const start=js.indexOf('const channelOptions='),end=js.indexOf('const esc=');const c={state:{answers:{channels:['max']}}};
- vm.runInNewContext(js.slice(start,end)+'this.speedNotes=speedNotes;this.purposeNote=purposeNote;this.trustBadges=trustBadges;',c);
+ vm.runInNewContext(js.slice(start,end)+'this.speedNotes=speedNotes;this.trustBadges=trustBadges;',c);
  assert.deepEqual(Object.keys(c.speedNotes).sort(),['max','phone','telegram']);
  assert.match(c.speedNotes.max,/напишем в MAX в течение 2–3 минут\.$/);assert.match(c.speedNotes.telegram,/напишем в Telegram в течение 2–3 минут\.$/);assert.match(c.speedNotes.phone,/позвоним в течение 2–3 минут\.$/);
  for(const text of Object.values(c.speedNotes))assert.match(text,/^Наш сотрудник уже держит палец над кнопкой — /);
- assert.equal(c.purposeNote,'Номер нужен, чтобы уточнить детали и посчитать ремонт именно под вашу квартиру.');
  assert.deepEqual(Array.from(c.trustBadges),['Без рассылок','Не передаём в базы','Только по вашей заявке']);
- for(const text of [c.purposeNote,...c.trustBadges,...Object.values(c.speedNotes)])assert.doesNotMatch(text,/сертифи|гарант|лучш|№\s?1|скидк|акци|бесплатн/i);
+ for(const text of [...c.trustBadges,...Object.values(c.speedNotes)])assert.doesNotMatch(text,/сертифи|гарант|лучш|№\s?1|скидк|акци|бесплатн/i);
 });
-test('contact step renders channel, phone, speed note and privacy note before the optional name and consent',()=>{
+test('contact step puts the phone field right after the prompt, then channel, speed note and badges before the optional name and consent',()=>{
  const block=between("else if(step.id==='contact'){","}else{");
- const order=['class="contact-prompt"','class="channel-choice"','name="phone"','id="contact-speed"','${esc(purposeNote)}','class="trust-badges"','name="name"','name="personal_data_consent"','name="website"'].map(part=>block.indexOf(part));
+ const order=['class="contact-prompt"','name="phone"','class="channel-choice"','id="contact-speed"','class="trust-badges"','name="name"','name="personal_data_consent"','name="website"'].map(part=>block.indexOf(part));
  assert(order.every(index=>index>=0),JSON.stringify(order));assert.deepEqual([...order].sort((a,b)=>a-b),order);
  assert.match(block,/id="contact-speed" aria-live="polite">\$\{esc\(speedNote\(\)\)\}/);
+ assert.doesNotMatch(js,/purposeNote/);
+});
+test('a tap on «Далее» right after an automatic step change is ignored instead of showing an error',()=>{
+ assert.match(js,/clearAuto\(\);error\.hidden=true;renderedAt=performance\.now\(\);/);
+ assert.match(js,/form\.addEventListener\('submit',event=>\{event\.preventDefault\(\);if\(event\.isTrusted!==false&&performance\.now\(\)-renderedAt>=600\)void advance\(\);\}\);/);
+});
+test('the validation error sits inside the sticky navigation so the buttons never cover it',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','remont-kvartir','index.html'),'utf8');
+ const nav=html.slice(html.indexOf('<div class="quiz-navigation">'),html.indexOf('</div>',html.indexOf('<div class="quiz-navigation">')));
+ assert.match(nav,/<p id="form-error" class="form-error" role="alert" hidden><\/p>/);
+ assert.equal((html.match(/id="form-error"/g)||[]).length,1);
+ const css=fs.readFileSync(path.join(__dirname,'..','remont-kvartir','style.css'),'utf8');
+ assert.match(css,/\.quiz-navigation\{flex-wrap:wrap\}\.quiz-navigation \.form-error\{flex:0 0 100%;margin:0\}/);
 });
 test('choosing a channel updates state and the note, is tracked without private data and never auto-advances',()=>{
  const block=between("form.addEventListener('change'","panel.addEventListener('click'");
